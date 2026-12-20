@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Room Zero Escape — Colección premium de 4 escape rooms psicológicos en 3D. El Juicio de Anubis, El Sanatorio del Silencio, Órbita Muerta y Último Refugio."
+    />
+    <meta name="theme-color" content="#060709" />
+    <link rel="canonical" href="https://roomzeroescape.com/salas/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Room Zero Escape" />
+    <meta property="og:title" content="Cámaras 3D — Room Zero Escape" />
+    <meta property="og:description" content="Cuatro escape rooms psicológicos completos en 3D: Anubis, Sanatorio, Órbita Muerta y Último Refugio." />
+    <meta property="og:url" content="https://roomzeroescape.com/salas/" />
+    <meta property="og:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cámaras 3D — Room Zero Escape" />
+    <meta name="twitter:description" content="Cuatro escape rooms psicológicos completos en 3D jugables en tu navegador (ES / EN)." />
+    <meta name="twitter:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Cámaras 3D — Room Zero Escape</title>
+    <link rel="stylesheet" href="./styles.css?v=mobile1" />
+  </head>
+  <body>
+    <!-- Dual-layer optical crossfade backdrops -->
+    <div class="stage-bg is-active" id="stageBgA" aria-hidden="true"></div>
+    <div class="stage-bg" id="stageBgB" aria-hidden="true"></div>
+    <div class="stage-cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <div class="stage-tint" id="stageTint" aria-hidden="true"></div>
+    <div class="stage-vignette" aria-hidden="true"></div>
+    <div class="stage-grain" aria-hidden="true"></div>
+    <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
+
+    <!-- Right-side cinematic index rail (desktop) -->
+    <nav class="side-rail" aria-label="Salto rápido a salas" id="sideRail"></nav>
+
+    <!-- Main shell -->
+    <div class="shell" id="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand" href="/" title="Volver a la página de inicio">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <ellipse cx="18" cy="18" rx="11.2" ry="13.8" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.95" />
+                <ellipse cx="18" cy="18" rx="14.2" ry="15.8" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.45" />
+                <line x1="18" y1="5" x2="18" y2="31" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.88" stroke-linecap="round" />
+                <circle cx="18" cy="18" r="2" fill="#050608" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </div>
+            <div class="brand-copy">
+              <span class="brand-title">Room Zero</span>
+              <span class="brand-sub"><span class="live-dot"></span> 4 salas 3D online · ES / EN</span>
+            </div>
+          </a>
+          <div class="topbar-links">
+            <a class="ghost-btn topbar-link-btn" href="/" title="Volver a la página de presentación">
+              ‹ Inicio
+            </a>
+            <a class="ghost-btn topbar-link-btn topbar-link-accent" href="/expedientes/" title="Explorar la colección de Expedientes 2D">
+              Expedientes 2D →
+            </a>
+          </div>
+        </div>
+
+        <div class="topbar-center" role="tablist" aria-label="Filtrar salas">
+          <button type="button" class="nav-pill is-active" data-filter="all" role="tab" aria-selected="true">Todas <span class="pill-count" id="cntAll">4</span></button>
+          <button type="button" class="nav-pill" data-filter="progress" role="tab" aria-selected="false">En curso <span class="pill-count" id="cntProg">0</span></button>
+          <button type="button" class="nav-pill" data-filter="done" role="tab" aria-selected="false">Completadas <span class="pill-count" id="cntDone">0</span></button>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="ghost-btn cmd-trigger" id="cmdBtn" title="Buscador rápido (Ctrl+K o /)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.6-3.6" />
+            </svg>
+            <span class="hide-sm">Salas</span>
+            <kbd class="kbd-mini">⌘K</kbd>
+          </button>
+
+          <button type="button" class="ghost-btn icon-only is-active" id="audioToggleBtn" aria-pressed="true" title="Silenciar/activar atmósfera sonora (M)">
+            <svg id="audioIconOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="m22 9-6 6M16 9l6 6" />
+            </svg>
+            <svg id="audioIconOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+            </svg>
+          </button>
+
+          <span id="langLeverSlot" style="display:inline-flex;"></span>
+
+          <div class="global-progress" id="globalProgress" aria-live="polite" title="Progreso total del catálogo">
+            <div class="progress-ring-wrap">
+              <svg viewBox="0 0 28 28" class="progress-ring">
+                <circle cx="14" cy="14" r="11" class="ring-bg" />
+                <circle cx="14" cy="14" r="11" class="ring-fg" id="progressRingFg" />
+              </svg>
+              <span class="progress-count" id="progressCount">0/4</span>
+            </div>
+          </div>
+
+          <button type="button" class="ghost-btn" id="resetAllBtn" title="Reiniciar el progreso guardado de las 4 salas">
+            Reiniciar
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Showcase -->
+      <main class="hero" id="hero">
+        <div class="hero-content" id="heroContent">
+          <div class="hero-meta-row">
+            <span class="hero-kicker" id="heroKicker">SALA 01 · ANTIGUO EGIPTO</span>
+            <span class="status-pill" id="heroStatus">Sin iniciar</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">El Juicio de Anubis</h1>
+          <p class="hero-tagline" id="heroTagline"></p>
+          <p class="hero-synopsis" id="heroSynopsis"></p>
+
+          <div class="hero-specs-bar">
+            <div class="hero-specs" id="heroSpecs"></div>
+            <div class="diff-meter" id="heroDiff" title="Nivel de dificultad">
+              <span class="diff-label">Dificultad</span>
+              <span class="diff-bars" id="diffBars"></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="cta-primary" id="heroPlayBtn" href="/games/anubis/">
+              <span id="heroPlayLabel">Entrar en la sala</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <button type="button" class="cta-secondary" id="heroDossierBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+              </svg>
+              <span>Expediente</span>
+            </button>
+
+            <div class="hero-step-nav" aria-label="Cambiar sala">
+              <button type="button" class="step-btn" id="prevRoomBtn" aria-label="Sala anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <span class="step-readout" id="stepReadout">01 / 04</span>
+              <button type="button" class="step-btn" id="nextRoomBtn" aria-label="Siguiente sala">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Cinematic 4-Room Selector Dock -->
+      <section class="selector-dock" aria-label="Seleccionar escape room">
+        <div class="dock-head">
+          <span class="dock-label" id="dockLabel">Selecciona tu experiencia</span>
+          <span class="dock-kbd">← / → explorar · 1–4 saltar · Enter entrar · ⌘K buscar · M audio</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+        <p class="empty-filter-msg" id="emptyFilterMsg" hidden>No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 4 experiencias.</p>
+      </section>
+    </div>
+
+    <!-- Room Dossier Modal -->
+    <div class="modal-backdrop" id="dossierModal" hidden>
+      <div class="modal-card" id="dossierCard" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+        <div class="modal-hero-img" id="dossierImg">
+          <button type="button" class="modal-close" id="dossierCloseBtn" aria-label="Cerrar expediente">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="hero-meta-row">
+            <span class="hero-kicker" id="dossierKicker"></span>
+            <span class="status-pill" id="dossierStatus"></span>
+          </div>
+          <h2 class="modal-title" id="dossierTitle"></h2>
+          <p class="modal-desc" id="dossierDesc"></p>
+
+          <div class="modal-columns">
+            <div class="modal-box">
+              <h3>Mecánicas y herramientas</h3>
+              <ul id="dossierMechanics"></ul>
+            </div>
+            <div class="modal-box">
+              <h3>Controles clave</h3>
+              <ul id="dossierControls"></ul>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <span class="modal-note" id="dossierStats"></span>
+            <a class="cta-primary" id="dossierPlayBtn" href="/games/anubis/">
+              <span>Entrar en la sala</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Palette (Ctrl+K / /) -->
+    <div class="modal-backdrop" id="cmdModal" hidden>
+      <div class="cmd-card" role="dialog" aria-modal="true" aria-label="Buscador rápido de salas">
+        <div class="cmd-input-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.6-3.6" />
+          </svg>
+          <input type="text" id="cmdInput" placeholder="Buscar sala, temática o acción..." autocomplete="off" />
+          <kbd class="kbd-mini">ESC</kbd>
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+      </div>
+    </div>
+
+    <!-- Custom Reset Confirm Modal -->
+    <div class="modal-backdrop" id="resetModal" hidden>
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+        <div class="hero-kicker">Confirmar acción</div>
+        <h2 class="confirm-title" id="resetTitle">¿Reiniciar las 4 salas?</h2>
+        <p class="confirm-desc">Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de Anubis, Sanatorio, Órbita Muerta y Último Refugio.</p>
+        <div class="confirm-actions">
+          <button type="button" class="cta-secondary" id="resetCancelBtn">Cancelar</button>
+          <button type="button" class="cta-danger" id="resetConfirmBtn">Borrar progreso</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smooth fade curtain on launch -->
+    <div class="launch-curtain" id="launchCurtain" aria-hidden="true">
+      <div class="curtain-inner">
+        <span class="curtain-kicker" id="curtainKicker">Abriendo sala</span>
+        <span class="curtain-title" id="curtainTitle"></span>
+        <div class="curtain-bar"><span></span></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js?v=mobile1"></script>
+  </body>
+</html>

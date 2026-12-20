@@ -1,0 +1,900 @@
+import { audioEngine } from '/audio-engine.js';
+import { getLang, mountLangLever, subscribeLang } from '/lang-lever.js';
+
+const ROOMS = [
+  {
+    id: 'anubis',
+    num: '01',
+    accent: '#e0ad48',
+    accentRgb: '224, 173, 72',
+    cover: '/covers/anubis.jpg',
+    href: '/games/anubis/',
+    storageKey: 'el-juicio-de-anubis:v1',
+    difficulty: 4,
+    droneHz: 55,
+    keywords: 'egipto egypt piramide pyramid momia mummy uv anubis balanza scales nebakure oro gold observador observer espejo mirror',
+    i18n: {
+      es: {
+        title: 'El Juicio de Anubis',
+        subtitle: 'Antiguo Egipto · 3 salas',
+        kicker: 'SALA 01 · ANTIGUO EGIPTO · 3 CÁMARAS',
+        tagline: 'Lo que brilla bajo el oro no siempre pertenece a los muertos.',
+        synopsis:
+          'Recorre la Antecámara de Nebkaure, el Corredor de los Testigos y la Cámara del Observador. Equilibra la balanza sagrada, usa la luz ultravioleta, sincroniza carretes de memoria y descubre al verdadero juez.',
+        specs: ['60 min+', '3 salas · 9 puzles', 'Linterna UV', 'Audio realista 3D'],
+        mechanics: [
+          'Antecámara: balanza física de Anubis, diales y glifos ultravioleta.',
+          'Corredor de los Testigos: iluminación clínica, testigos y caja acorazada.',
+          'Cámara del Observador: espejo unidireccional UV y sincronía de carretes.',
+          'Consola biométrica final con el giro definitivo y audio reverberante.',
+        ],
+        controls: [
+          'Ratón: apuntar la linterna e interactuar con objetos 3D.',
+          'F: encender o apagar la linterna principal.',
+          'U / V: activar la luz ultravioleta.',
+          'B: alternar iluminación de la cámara.',
+        ],
+      },
+      en: {
+        title: 'The Judgment of Anubis',
+        subtitle: 'Ancient Egypt · 3 rooms',
+        kicker: 'ROOM 01 · ANCIENT EGYPT · 3 CHAMBERS',
+        tagline: 'What shines beneath the gold does not always belong to the dead.',
+        synopsis:
+          "Explore Nebkaure's Antechamber, the Corridor of Witnesses, and the Observer's Chamber. Balance the sacred scales, sweep UV light, sync memory reels, and uncover the true judge.",
+        specs: ['60 min+', '3 rooms · 9 puzzles', 'UV Flashlight', 'Realistic 3D Audio'],
+        mechanics: [
+          'Antechamber: physical scales of Anubis, brass dials, and UV glyphs.',
+          'Corridor of Witnesses: clinical lighting, witness cells, and armored safe.',
+          "Observer's Chamber: one-way UV mirror and memory-reel synchronization.",
+          'Final biometric console with the definitive twist and cavern reverb.',
+        ],
+        controls: [
+          'Mouse: aim the flashlight and interact with 3D objects.',
+          'F: toggle the main flashlight.',
+          'U / V: toggle ultraviolet light.',
+          'B: toggle chamber overhead lighting.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'sanatorio',
+    num: '02',
+    accent: '#df4e49',
+    accentRgb: '223, 78, 73',
+    cover: '/covers/sanatorio.jpg',
+    href: '/games/sanatorio/',
+    storageKey: 'el-sanatorio-del-silencio:v2',
+    legacyStorageKey: 'el-sanatorio-del-silencio:v1',
+    difficulty: 4,
+    droneHz: 48,
+    keywords: 'hospital psiquiatrico psychiatric rojo red radiografia xray noir hector valdes silencio silence hidroterapia hydrotherapy quirofano theater eeg',
+    i18n: {
+      es: {
+        title: 'El Sanatorio del Silencio',
+        subtitle: 'Noir psiquiátrico · 3 salas',
+        kicker: 'SALA 02 · NOIR PSIQUIÁTRICO · 3 CÁMARAS',
+        tagline: 'El historial médico no lleva el nombre de quien crees.',
+        synopsis:
+          'Escapa de la Habitación 09, cruza la Galería de Hidroterapia y Archivo Clínico y entra en el Quirófano de Observación. Revela notas con luz roja, regula válvulas de vapor, alinea diapositivas y sincroniza el EEG.',
+        specs: ['60 min+', '3 salas · 10 puzles', 'Luz roja de revelado', 'Audio realista 3D'],
+        mechanics: [
+          'Hab. 09: magnetotérmicos, luz roja de revelado y radiografía en negatoscopio.',
+          'Hidroterapia: archivo bajo luz roja, válvulas de vapor e interfono rotatorio.',
+          'Quirófano de Observación: proyector de diapositivas y osciloscopio EEG.',
+          'Cerradura del espejo con giro psicológico final y lluvia real.',
+        ],
+        controls: [
+          'Ratón: explorar archivadores, válvulas, proyector y puertas blindadas.',
+          'F: linterna de mano.',
+          'R / U: activar luz roja de revelado.',
+          'B: cortar o restaurar iluminación del techo.',
+        ],
+      },
+      en: {
+        title: 'The Sanatorium of Silence',
+        subtitle: 'Psychiatric noir · 3 rooms',
+        kicker: 'ROOM 02 · PSYCHIATRIC NOIR · 3 CHAMBERS',
+        tagline: "The medical file doesn't carry the name you think it does.",
+        synopsis:
+          'Escape Room 09, cross the Hydrotherapy Gallery & Clinical Archive, and enter the Observation Theater. Reveal files under red safelight, regulate steam valves, align slides, and sync the EEG.',
+        specs: ['60 min+', '3 rooms · 10 puzzles', 'Red Safelight', 'Realistic 3D Audio'],
+        mechanics: [
+          'Room 09: circuit breakers, red darkroom safelight, and X-ray lightbox.',
+          'Hydrotherapy: red-light clinical archive, steam valves, and rotary intercom.',
+          'Observation Theater: slide projector and EEG oscilloscope.',
+          'Mirror exit lock with the final psychological twist and real rain.',
+        ],
+        controls: [
+          'Mouse: inspect cabinets, valves, projector, and steel doors.',
+          'F: handheld flashlight.',
+          'R / U: toggle red safelight.',
+          'B: cut or restore overhead lighting.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'orbita',
+    num: '03',
+    accent: '#4ed8e8',
+    accentRgb: '78, 216, 232',
+    cover: '/covers/orbita.jpg',
+    href: '/games/orbita/',
+    storageKey: 'orbita-muerta:v1',
+    difficulty: 4,
+    droneHz: 62,
+    keywords: 'espacio space capsula capsule orbita orbit radio vhf oxigeno oxygen termico thermal lazaro tierra earth criogenica cryo cupula dome',
+    i18n: {
+      es: {
+        title: 'Órbita Muerta',
+        subtitle: 'Thriller espacial · 3 salas',
+        kicker: 'SALA 03 · THRILLER ORBITAL · 3 CÁMARAS',
+        tagline: 'A cuatrocientos kilómetros de casa, el silencio siempre responde.',
+        synopsis:
+          'Avanza desde el Módulo de Mando a la Bahía Criogénica y la Cúpula de Telemetría. Usa visor térmico, regula válvulas de O₂, sintoniza 118.4 MHz, enruta relés solares y ejecuta la secuencia de reentrada.',
+        specs: ['60 min+', '3 salas · 10 puzles', 'Visor térmico & VHF', 'Audio realista 3D'],
+        mechanics: [
+          'Módulo de Mando: firmas térmicas EVA, válvulas O₂ y radio VHF 118.4 MHz.',
+          'Bahía Criogénica: inspección térmica de cápsulas y matriz solar de relés.',
+          'Cúpula de Telemetría: constelación térmica, vector orbital CRT e ignición.',
+          'Escotilla de reentrada con el giro final de Proyecto Lázaro.',
+        ],
+        controls: [
+          'Ratón: operar válvulas, relés, consola CRT y escotillas.',
+          'F: foco portátil de cabina.',
+          'T / U: activar visor térmico infrarrojo.',
+          'B: iluminación interior del módulo.',
+        ],
+      },
+      en: {
+        title: 'Dead Orbit',
+        subtitle: 'Space thriller · 3 rooms',
+        kicker: 'ROOM 03 · ORBITAL THRILLER · 3 CHAMBERS',
+        tagline: 'Four hundred kilometers from home, the silence always answers back.',
+        synopsis:
+          'Push from the Command Module to the Cryo Bay and Telemetry Dome. Use the thermal visor, balance O₂ valves, tune 118.4 MHz, route solar relays, and execute the reentry ignition.',
+        specs: ['60 min+', '3 rooms · 10 puzzles', 'Thermal Visor & VHF', 'Realistic 3D Audio'],
+        mechanics: [
+          'Command Module: EVA thermal signatures, O₂ valves, and 118.4 MHz VHF radio.',
+          'Cryo Bay: infrared pod inspection and solar relay matrix.',
+          'Telemetry Dome: thermal star map, CRT orbital vector, and ignition.',
+          'Reentry hatch unveiling the final Project Lazarus twist.',
+        ],
+        controls: [
+          'Mouse: operate valves, relays, CRT console, and hatches.',
+          'F: portable cabin lamp.',
+          'T / U: toggle infrared thermal visor.',
+          'B: cabin overhead lighting.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'refugio',
+    num: '04',
+    accent: '#7df264',
+    accentRgb: '125, 242, 100',
+    cover: '/covers/refugio.jpg',
+    href: '/games/refugio/',
+    storageKey: 'ultimo-refugio:v1',
+    difficulty: 5,
+    droneHz: 42,
+    keywords: 'zombie cuarentena quarantine refugio refuge farmacia pharmacy ruido noise bengala flare verde green suero serum barricada barricade triaje triage laboratorio lab centrifugadora centrifuge',
+    i18n: {
+      es: {
+        title: 'Último Refugio',
+        subtitle: 'Cuarentena · 3 salas',
+        kicker: 'SALA 04 · CUARENTENA · 3 CÁMARAS',
+        tagline: 'Apaga el ruido. No mires demasiado cerca a los cascos blancos.',
+        synopsis:
+          'Sobrevive desde la Farmacia Tapiada al Pasillo de Triaje y el Laboratorio Subterráneo Sector 04. Controla el medidor de ruido vivo, revela tiza con bengala verde, activa el señuelo acústico y calibra la centrifugadora.',
+        specs: ['60 min+', '3 salas · 10 puzles', 'Ruido vivo & Bengala', 'Audio realista 3D'],
+        mechanics: [
+          'Farmacia Tapiada: ruido dinámico, bengala verde, suero y barricada.',
+          'Pasillo de Triaje: cuadro de fusibles, señuelo acústico y persiana blindada.',
+          'Laboratorio Sector 04: microscopio fosforescente y centrifugadora bio-segura.',
+          'Mamparo final de doble llave con la revelación de Paciente Cero.',
+        ],
+        controls: [
+          'Ratón: mezclar reactivos, operar fusibles, centrifugadora y mamparo.',
+          'B / G: encender o apagar el generador diésel (luz vs. ruido).',
+          'F: linterna de dinamo silenciosa.',
+          'Q / V / U: activar la bengala química verde.',
+        ],
+      },
+      en: {
+        title: 'Last Refuge',
+        subtitle: 'Quarantine · 3 rooms',
+        kicker: 'ROOM 04 · QUARANTINE · 3 CHAMBERS',
+        tagline: 'Kill the noise. Do not look too closely at the white helmets.',
+        synopsis:
+          'Survive from the Boarded Pharmacy through the Triage Corridor into Underground Bio-Lab Sector 04. Manage the live noise meter, reveal chalk with a green flare, trigger the decoy, and calibrate the centrifuge.',
+        specs: ['60 min+', '3 rooms · 10 puzzles', 'Live Noise & Flare', 'Realistic 3D Audio'],
+        mechanics: [
+          'Boarded Pharmacy: dynamic noise, green flare, serum mix, and barricade.',
+          'Triage Corridor: fuse box, acoustic decoy, and armored shutter.',
+          'Bio-Lab Sector 04: phosphor microscope and biosafe centrifuge.',
+          'Dual-key bulkhead unveiling the Patient Zero revelation.',
+        ],
+        controls: [
+          'Mouse: mix reagents, flip fuses, spin centrifuge, and unlock bulkhead.',
+          'B / G: toggle diesel generator (light vs. noise).',
+          'F: silent dynamo flashlight.',
+          'Q / V / U: ignite the green chemical flare.',
+        ],
+      },
+    },
+  },
+];
+
+const COPY = {
+  es: {
+    title: 'Cámaras 3D — Room Zero Escape',
+    brandTitle: 'Room Zero',
+    brandSub: '4 salas 3D online · ES / EN',
+    backHome: '‹ Inicio',
+    to2d: 'Expedientes 2D →',
+    filters: ['Todas', 'En curso', 'Completadas'],
+    cmdBtn: 'Salas',
+    resetBtn: 'Reiniciar',
+    diffLabel: 'Dificultad',
+    playNew: 'Entrar en la sala',
+    playCont: 'Continuar partida',
+    playDone: 'Volver a jugar',
+    dossierBtn: 'Expediente',
+    dockLabel: 'Selecciona tu experiencia',
+    dockKbd: '← / → explorar · 1–4 saltar · Enter entrar · ⌘K buscar · M audio',
+    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 4 experiencias.',
+    mechTitle: 'Mecánicas y herramientas',
+    ctrlTitle: 'Controles clave',
+    cmdPlaceholder: 'Buscar sala, temática o acción...',
+    resetKicker: 'Confirmar acción',
+    resetTitle: '¿Reiniciar las 4 salas?',
+    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de Anubis, Sanatorio, Órbita Muerta y Último Refugio.',
+    resetCancel: 'Cancelar',
+    resetConfirm: 'Borrar progreso',
+    openingRoom: (n) => `Abriendo Sala ${n}`,
+    statusNew: 'Sin iniciar',
+    statusDone: 'Completada',
+    statusProg: (s) => `En curso · ${s}`,
+    detailNew: '3 salas · Objetivo: 60 min',
+    detailDone: (t, h) => `Completada en ${t} · ${h} pistas`,
+    detailProg: (s, t, h) => `${s} (${t}) · ${h} pistas`,
+    roomWord: 'Sala',
+    cmdHome: 'Volver a la página de inicio',
+    cmdHomeSub: 'Presentación de Room Zero',
+    cmdHomeTag: 'Inicio',
+    cmdDossier: 'Ver expediente de la sala actual',
+    cmdDossierTag: 'Info',
+    cmdAudioOff: 'Silenciar atmósfera sonora',
+    cmdAudioOn: 'Activar atmósfera sonora',
+    cmdAudioSub: 'Atajo: M',
+    cmdAudioTag: 'Audio',
+    cmdReset: 'Reiniciar progreso guardado',
+    cmdResetSub: 'Borra partidas de las 4 salas',
+    cmdResetTag: 'Sistema',
+  },
+  en: {
+    title: '3D Chambers — Room Zero Escape',
+    brandTitle: 'Room Zero',
+    brandSub: '4 3D rooms online · ES / EN',
+    backHome: '‹ Home',
+    to2d: '2D Cases →',
+    filters: ['All', 'In progress', 'Completed'],
+    cmdBtn: 'Rooms',
+    resetBtn: 'Reset',
+    diffLabel: 'Difficulty',
+    playNew: 'Enter room',
+    playCont: 'Resume game',
+    playDone: 'Play again',
+    dossierBtn: 'Dossier',
+    dockLabel: 'Choose your experience',
+    dockKbd: '← / → browse · 1–4 jump · Enter launch · ⌘K search · M audio',
+    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 4 experiences.',
+    mechTitle: 'Mechanics & tools',
+    ctrlTitle: 'Key controls',
+    cmdPlaceholder: 'Search room, theme, or action...',
+    resetKicker: 'Confirm action',
+    resetTitle: 'Reset all 4 rooms?',
+    resetDesc: 'Saved games, timers, and unlocked hints for Anubis, Sanatorium, Dead Orbit, and Last Refuge will be cleared.',
+    resetCancel: 'Cancel',
+    resetConfirm: 'Erase progress',
+    openingRoom: (n) => `Opening Room ${n}`,
+    statusNew: 'Not started',
+    statusDone: 'Completed',
+    statusProg: (s) => `In progress · ${s}`,
+    detailNew: '3 rooms · Target: 60 min',
+    detailDone: (t, h) => `Completed in ${t} · ${h} hints`,
+    detailProg: (s, t, h) => `${s} (${t}) · ${h} hints`,
+    roomWord: 'Room',
+    cmdHome: 'Back to landing page',
+    cmdHomeSub: 'Room Zero overview',
+    cmdHomeTag: 'Home',
+    cmdDossier: 'View current room dossier',
+    cmdDossierTag: 'Info',
+    cmdAudioOff: 'Mute ambient audio',
+    cmdAudioOn: 'Enable ambient audio',
+    cmdAudioSub: 'Shortcut: M',
+    cmdAudioTag: 'Audio',
+    cmdReset: 'Reset saved progress',
+    cmdResetSub: 'Clears saves for all 4 rooms',
+    cmdResetTag: 'System',
+  },
+};
+
+function formatDuration(seconds) {
+  const s = Math.max(0, Math.floor(seconds || 0));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+let currentLang = getLang();
+
+function readRoomStatus(room, lang = currentLang) {
+  const c = COPY[lang];
+  try {
+    const raw =
+      window.localStorage.getItem(room.storageKey) ||
+      (room.legacyStorageKey ? window.localStorage.getItem(room.legacyStorageKey) : null);
+    if (!raw) return { kind: 'new', label: c.statusNew, detail: c.detailNew, elapsed: 0, hints: 0 };
+    const data = JSON.parse(raw);
+    const elapsed = Number(data.elapsedSeconds) || 0;
+    const hints = data.unlockedHints
+      ? Object.values(data.unlockedHints).reduce((a, b) => a + (Number(b) || 0), 0)
+      : 0;
+    if (data.room3Completed) {
+      return {
+        kind: 'done',
+        label: c.statusDone,
+        detail: c.detailDone(formatDuration(elapsed), hints),
+        elapsed,
+        hints,
+      };
+    }
+    if (data.started || elapsed > 0) {
+      const stage = data.room === 'room3' ? `${c.roomWord} 3` : data.room === 'room2' ? `${c.roomWord} 2` : `${c.roomWord} 1`;
+      return {
+        kind: 'progress',
+        label: c.statusProg(stage),
+        detail: c.detailProg(stage, formatDuration(elapsed), hints),
+        elapsed,
+        hints,
+      };
+    }
+    return { kind: 'new', label: c.statusNew, detail: c.detailNew, elapsed: 0, hints: 0 };
+  } catch {
+    return { kind: 'new', label: c.statusNew, detail: c.detailNew, elapsed: 0, hints: 0 };
+  }
+}
+
+let activeIdx = 0;
+let activeFilter = 'all';
+let frontBgIsA = true;
+let lastCover = '';
+
+const stageBgA = document.getElementById('stageBgA');
+const stageBgB = document.getElementById('stageBgB');
+const cursorGlow = document.getElementById('cursorGlow');
+const sideRail = document.getElementById('sideRail');
+const heroContent = document.getElementById('heroContent');
+const heroKicker = document.getElementById('heroKicker');
+const heroStatus = document.getElementById('heroStatus');
+const heroTitle = document.getElementById('heroTitle');
+const heroTagline = document.getElementById('heroTagline');
+const heroSynopsis = document.getElementById('heroSynopsis');
+const heroSpecs = document.getElementById('heroSpecs');
+const diffBars = document.getElementById('diffBars');
+const heroPlayBtn = document.getElementById('heroPlayBtn');
+const heroPlayLabel = document.getElementById('heroPlayLabel');
+const heroDossierBtn = document.getElementById('heroDossierBtn');
+const prevRoomBtn = document.getElementById('prevRoomBtn');
+const nextRoomBtn = document.getElementById('nextRoomBtn');
+const stepReadout = document.getElementById('stepReadout');
+const cardsGrid = document.getElementById('cardsGrid');
+const emptyFilterMsg = document.getElementById('emptyFilterMsg');
+const progressRingFg = document.getElementById('progressRingFg');
+const progressCount = document.getElementById('progressCount');
+const cntAll = document.getElementById('cntAll');
+const cntProg = document.getElementById('cntProg');
+const cntDone = document.getElementById('cntDone');
+const audioToggleBtn = document.getElementById('audioToggleBtn');
+const audioIconOff = document.getElementById('audioIconOff');
+const audioIconOn = document.getElementById('audioIconOn');
+const cmdBtn = document.getElementById('cmdBtn');
+const cmdModal = document.getElementById('cmdModal');
+const cmdInput = document.getElementById('cmdInput');
+const cmdList = document.getElementById('cmdList');
+const resetAllBtn = document.getElementById('resetAllBtn');
+const resetModal = document.getElementById('resetModal');
+const resetCancelBtn = document.getElementById('resetCancelBtn');
+const resetConfirmBtn = document.getElementById('resetConfirmBtn');
+const dossierModal = document.getElementById('dossierModal');
+const dossierImg = document.getElementById('dossierImg');
+const dossierKicker = document.getElementById('dossierKicker');
+const dossierStatus = document.getElementById('dossierStatus');
+const dossierTitle = document.getElementById('dossierTitle');
+const dossierDesc = document.getElementById('dossierDesc');
+const dossierMechanics = document.getElementById('dossierMechanics');
+const dossierControls = document.getElementById('dossierControls');
+const dossierStats = document.getElementById('dossierStats');
+const dossierPlayBtn = document.getElementById('dossierPlayBtn');
+const dossierCloseBtn = document.getElementById('dossierCloseBtn');
+const launchCurtain = document.getElementById('launchCurtain');
+const curtainKicker = document.getElementById('curtainKicker');
+const curtainTitle = document.getElementById('curtainTitle');
+
+function applyStaticCopy(lang) {
+  currentLang = lang;
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.title = c.title;
+
+  const bt = document.querySelector('.brand-title');
+  if (bt) bt.textContent = c.brandTitle;
+  const bs = document.querySelector('.brand-sub');
+  if (bs) bs.innerHTML = `<span class="live-dot"></span> ${c.brandSub}`;
+
+  const topLinks = document.querySelectorAll('.topbar a.ghost-btn');
+  if (topLinks[0]) topLinks[0].textContent = c.backHome;
+  if (topLinks[1]) topLinks[1].textContent = c.to2d;
+
+  document.querySelectorAll('.nav-pill[data-filter]').forEach((pill, i) => {
+    const cnt = pill.querySelector('.pill-count');
+    if (c.filters[i]) {
+      pill.textContent = `${c.filters[i]} `;
+      if (cnt) pill.appendChild(cnt);
+    }
+  });
+
+  const cmdSpan = cmdBtn?.querySelector('.hide-sm');
+  if (cmdSpan) cmdSpan.textContent = c.cmdBtn;
+  if (resetAllBtn) resetAllBtn.textContent = c.resetBtn;
+  const diffLbl = document.querySelector('.diff-label');
+  if (diffLbl) diffLbl.textContent = c.diffLabel;
+  const dosSpan = heroDossierBtn?.querySelector('span');
+  if (dosSpan) dosSpan.textContent = c.dossierBtn;
+  const dockLbl = document.getElementById('dockLabel');
+  if (dockLbl) dockLbl.textContent = c.dockLabel;
+  const dockKbd = document.querySelector('.dock-kbd');
+  if (dockKbd) dockKbd.textContent = c.dockKbd;
+  if (emptyFilterMsg) emptyFilterMsg.textContent = c.emptyFilter;
+
+  const modalHeads = document.querySelectorAll('.modal-box h3');
+  if (modalHeads[0]) modalHeads[0].textContent = c.mechTitle;
+  if (modalHeads[1]) modalHeads[1].textContent = c.ctrlTitle;
+  const dosPlaySpan = dossierPlayBtn?.querySelector('span');
+  if (dosPlaySpan) dosPlaySpan.textContent = c.playNew;
+  if (cmdInput) cmdInput.placeholder = c.cmdPlaceholder;
+
+  const rk = resetModal?.querySelector('.hero-kicker');
+  if (rk) rk.textContent = c.resetKicker;
+  const rt = document.getElementById('resetTitle');
+  if (rt) rt.textContent = c.resetTitle;
+  const rd = resetModal?.querySelector('.confirm-desc');
+  if (rd) rd.textContent = c.resetDesc;
+  if (resetCancelBtn) resetCancelBtn.textContent = c.resetCancel;
+  if (resetConfirmBtn) resetConfirmBtn.textContent = c.resetConfirm;
+
+  updateGlobalProgress();
+  renderSideRail();
+  renderCards();
+  selectRoom(activeIdx, false);
+  if (!dossierModal.hidden) openDossier(ROOMS[activeIdx], false);
+  if (!cmdModal.hidden) renderCmdList(cmdInput.value);
+}
+
+function updateGlobalProgress() {
+  let completed = 0;
+  let inProgress = 0;
+  for (const r of ROOMS) {
+    const kind = readRoomStatus(r).kind;
+    if (kind === 'done') completed += 1;
+    else if (kind === 'progress') inProgress += 1;
+  }
+  const circ = 69.115;
+  progressRingFg.style.strokeDashoffset = String(circ * (1 - completed / ROOMS.length));
+  progressCount.textContent = `${completed}/${ROOMS.length}`;
+  cntAll.textContent = String(ROOMS.length);
+  cntProg.textContent = String(inProgress);
+  cntDone.textContent = String(completed);
+}
+
+function applyAccent(room) {
+  document.documentElement.style.setProperty('--accent', room.accent);
+  document.documentElement.style.setProperty('--accent-rgb', room.accentRgb);
+}
+
+function crossfadeBackdrop(coverUrl) {
+  if (lastCover === coverUrl) return;
+  lastCover = coverUrl;
+  const incoming = frontBgIsA ? stageBgB : stageBgA;
+  const outgoing = frontBgIsA ? stageBgA : stageBgB;
+  incoming.style.backgroundImage = `url('${coverUrl}')`;
+  incoming.classList.add('is-active');
+  outgoing.classList.remove('is-active');
+  frontBgIsA = !frontBgIsA;
+}
+
+function renderSideRail() {
+  sideRail.innerHTML = '';
+  ROOMS.forEach((room, idx) => {
+    const t = room.i18n[currentLang];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `rail-dot${idx === activeIdx ? ' is-active' : ''}`;
+    btn.style.setProperty('--dot-rgb', room.accentRgb);
+    btn.setAttribute('aria-label', `${t.title}`);
+    btn.innerHTML = `<span>${room.num}</span><span class="rail-bar"></span>`;
+    btn.addEventListener('click', () => selectRoom(idx));
+    sideRail.appendChild(btn);
+  });
+}
+
+function renderCards() {
+  cardsGrid.innerHTML = '';
+  let matches = 0;
+
+  ROOMS.forEach((room, idx) => {
+    const t = room.i18n[currentLang];
+    const st = readRoomStatus(room);
+    const visible =
+      activeFilter === 'all' ||
+      (activeFilter === 'progress' && st.kind === 'progress') ||
+      (activeFilter === 'done' && st.kind === 'done');
+    if (visible) matches += 1;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `room-card${idx === activeIdx ? ' is-active' : ''}${visible ? '' : ' is-dimmed'}`;
+    btn.style.setProperty('--card-rgb', room.accentRgb);
+    btn.setAttribute('aria-pressed', String(idx === activeIdx));
+
+    const badgeClass = st.kind === 'done' ? ' is-done' : st.kind === 'progress' ? ' is-progress' : '';
+    btn.innerHTML = `
+      <div class="card-thumb">
+        <img src="${room.cover}" alt="${t.title}" loading="eager" />
+        <span class="card-num">${room.num}</span>
+        <span class="card-badge${badgeClass}">${st.label}</span>
+      </div>
+      <div class="card-info">
+        <span class="card-title">${t.title}</span>
+        <span class="card-sub">${t.subtitle}</span>
+      </div>
+      <div class="card-accent-bar"></div>
+    `;
+
+    btn.addEventListener('pointermove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 7;
+      const ry = (px - 0.5) * 9;
+      btn.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      btn.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      btn.style.transform = `translateY(-4px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+
+    btn.addEventListener('mouseenter', () => {
+      if (activeIdx !== idx) selectRoom(idx);
+    });
+
+    btn.addEventListener('click', () => {
+      if (activeIdx === idx) launchRoom(room);
+      else selectRoom(idx);
+    });
+
+    cardsGrid.appendChild(btn);
+  });
+
+  emptyFilterMsg.hidden = matches > 0;
+}
+
+function selectRoom(idx, animate = true) {
+  const prev = activeIdx;
+  activeIdx = (idx + ROOMS.length) % ROOMS.length;
+  const room = ROOMS[activeIdx];
+  const t = room.i18n[currentLang];
+  const c = COPY[currentLang];
+  const st = readRoomStatus(room);
+
+  if (prev !== activeIdx) audioEngine.playRoomSelect(room.id);
+  else audioEngine.setRoom(room.id);
+
+  applyAccent(room);
+  crossfadeBackdrop(room.cover);
+
+  heroKicker.textContent = t.kicker;
+  heroTitle.textContent = t.title;
+  heroTagline.textContent = t.tagline;
+  heroSynopsis.textContent = t.synopsis;
+  stepReadout.textContent = `${room.num} / 04`;
+
+  heroStatus.textContent = st.label;
+  heroStatus.className = `status-pill${st.kind === 'done' ? ' is-done' : st.kind === 'progress' ? ' is-progress' : ''}`;
+
+  heroSpecs.innerHTML = t.specs.map((s) => `<span class="spec-chip">${s}</span>`).join('');
+  diffBars.innerHTML = Array.from({ length: 5 }, (_, i) =>
+    `<span class="diff-bar${i < room.difficulty ? ' is-on' : ''}"></span>`
+  ).join('');
+
+  heroPlayBtn.href = room.href;
+  heroPlayLabel.textContent = st.kind === 'progress' ? c.playCont : st.kind === 'done' ? c.playDone : c.playNew;
+
+  if (animate) {
+    heroContent.style.animation = 'none';
+    void heroContent.offsetWidth;
+    heroContent.style.animation = 'fadeSlide 360ms cubic-bezier(0.22, 1, 0.36, 1)';
+  }
+
+  cardsGrid.querySelectorAll('.room-card').forEach((el, i) => {
+    el.classList.toggle('is-active', i === activeIdx);
+    el.setAttribute('aria-pressed', String(i === activeIdx));
+  });
+  sideRail.querySelectorAll('.rail-dot').forEach((el, i) => {
+    el.classList.toggle('is-active', i === activeIdx);
+  });
+}
+
+function openDossier(room, playSound = true) {
+  if (playSound) audioEngine.playOpen();
+  const t = room.i18n[currentLang];
+  const st = readRoomStatus(room);
+  dossierImg.style.backgroundImage = `url('${room.cover}')`;
+  dossierKicker.textContent = t.kicker;
+  dossierTitle.textContent = t.title;
+  dossierDesc.textContent = t.synopsis;
+  dossierStatus.textContent = st.label;
+  dossierStatus.className = `status-pill${st.kind === 'done' ? ' is-done' : st.kind === 'progress' ? ' is-progress' : ''}`;
+  dossierMechanics.innerHTML = t.mechanics.map((m) => `<li>${m}</li>`).join('');
+  dossierControls.innerHTML = t.controls.map((c) => `<li>${c}</li>`).join('');
+  dossierStats.textContent = st.detail;
+  dossierPlayBtn.href = room.href;
+  dossierModal.hidden = false;
+}
+
+function closeDossier() {
+  dossierModal.hidden = true;
+}
+
+function openCmd() {
+  audioEngine.playOpen();
+  cmdInput.value = '';
+  renderCmdList('');
+  cmdModal.hidden = false;
+  window.setTimeout(() => cmdInput.focus(), 20);
+}
+
+function closeCmd() {
+  cmdModal.hidden = true;
+}
+
+function renderCmdList(query) {
+  const q = query.trim().toLowerCase();
+  const c = COPY[currentLang];
+  cmdList.innerHTML = '';
+
+  const roomMatches = ROOMS.filter((r) => {
+    const t = r.i18n[currentLang];
+    return !q || `${t.title} ${t.subtitle} ${r.keywords}`.toLowerCase().includes(q);
+  });
+
+  for (const room of roomMatches) {
+    const t = room.i18n[currentLang];
+    const st = readRoomStatus(room);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cmd-item';
+    btn.innerHTML = `
+      <div class="cmd-item-main">
+        <span class="cmd-item-title">${room.num} · ${t.title}</span>
+        <span class="cmd-item-sub">${t.subtitle}</span>
+      </div>
+      <span class="cmd-tag">${st.label}</span>
+    `;
+    btn.addEventListener('click', () => {
+      closeCmd();
+      launchRoom(room);
+    });
+    cmdList.appendChild(btn);
+  }
+
+  const actions = [
+    { label: c.cmdHome, sub: c.cmdHomeSub, tag: c.cmdHomeTag, run: () => { window.location.href = '/'; } },
+    { label: c.cmdDossier, sub: ROOMS[activeIdx].i18n[currentLang].title, tag: c.cmdDossierTag, run: () => openDossier(ROOMS[activeIdx]) },
+    { label: audioEngine.enabled ? c.cmdAudioOff : c.cmdAudioOn, sub: c.cmdAudioSub, tag: c.cmdAudioTag, run: toggleAudio },
+    { label: c.cmdReset, sub: c.cmdResetSub, tag: c.cmdResetTag, run: () => { resetModal.hidden = false; } },
+  ].filter((a) => !q || `${a.label} ${a.sub}`.toLowerCase().includes(q));
+
+  for (const act of actions) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cmd-item';
+    btn.innerHTML = `
+      <div class="cmd-item-main">
+        <span class="cmd-item-title">${act.label}</span>
+        <span class="cmd-item-sub">${act.sub}</span>
+      </div>
+      <span class="cmd-tag">${act.tag}</span>
+    `;
+    btn.addEventListener('click', () => {
+      closeCmd();
+      act.run();
+    });
+    cmdList.appendChild(btn);
+  }
+}
+
+function syncAudioUi(on) {
+  audioToggleBtn.setAttribute('aria-pressed', String(on));
+  audioToggleBtn.classList.toggle('is-active', on);
+  audioIconOff.hidden = on;
+  audioIconOn.hidden = !on;
+}
+
+audioEngine.subscribe(syncAudioUi);
+
+function toggleAudio() {
+  const on = audioEngine.toggle(ROOMS[activeIdx].id);
+  syncAudioUi(on);
+}
+
+mountLangLever(document.getElementById('langLeverSlot'), {
+  onSwitch: () => audioEngine.playOpen?.(),
+});
+
+function launchRoom(room) {
+  audioEngine.playLaunch();
+  curtainKicker.textContent = COPY[currentLang].openingRoom(room.num);
+  curtainTitle.textContent = room.i18n[currentLang].title;
+  launchCurtain.classList.add('is-visible');
+  window.setTimeout(() => {
+    window.location.href = room.href;
+  }, 280);
+}
+
+heroPlayBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  launchRoom(ROOMS[activeIdx]);
+});
+dossierPlayBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  launchRoom(ROOMS[activeIdx]);
+});
+heroDossierBtn.addEventListener('click', () => openDossier(ROOMS[activeIdx]));
+prevRoomBtn.addEventListener('click', () => selectRoom(activeIdx - 1));
+nextRoomBtn.addEventListener('click', () => selectRoom(activeIdx + 1));
+dossierCloseBtn.addEventListener('click', closeDossier);
+dossierModal.addEventListener('click', (e) => { if (e.target === dossierModal) closeDossier(); });
+audioToggleBtn.addEventListener('click', toggleAudio);
+cmdBtn.addEventListener('click', openCmd);
+cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmd(); });
+cmdInput.addEventListener('input', () => renderCmdList(cmdInput.value));
+
+resetAllBtn.addEventListener('click', () => {
+  audioEngine.playOpen();
+  resetModal.hidden = false;
+});
+resetCancelBtn.addEventListener('click', () => { audioEngine.playClose(); resetModal.hidden = true; });
+resetModal.addEventListener('click', (e) => { if (e.target === resetModal) { audioEngine.playClose(); resetModal.hidden = true; } });
+resetConfirmBtn.addEventListener('click', () => {
+  for (const r of ROOMS) {
+    try {
+      window.localStorage.removeItem(r.storageKey);
+      if (r.legacyStorageKey) window.localStorage.removeItem(r.legacyStorageKey);
+    } catch { /* ignore */ }
+  }
+  audioEngine.playClose();
+  resetModal.hidden = true;
+  updateGlobalProgress();
+  renderCards();
+  selectRoom(activeIdx, false);
+});
+
+document.querySelectorAll('.nav-pill[data-filter]').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    activeFilter = pill.dataset.filter || 'all';
+    document.querySelectorAll('.nav-pill[data-filter]').forEach((p) => {
+      const on = p === pill;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-selected', String(on));
+    });
+    audioEngine.playClose();
+    renderCards();
+  });
+});
+
+window.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (cmdModal.hidden) openCmd();
+    else closeCmd();
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    if (!cmdModal.hidden) closeCmd();
+    else if (!dossierModal.hidden) closeDossier();
+    else if (!resetModal.hidden) resetModal.hidden = true;
+    return;
+  }
+
+  const typing = document.activeElement?.tagName === 'INPUT';
+  if (typing || !cmdModal.hidden || !dossierModal.hidden || !resetModal.hidden) return;
+
+  if (e.key === '/') {
+    e.preventDefault();
+    openCmd();
+  } else if (e.key === 'ArrowRight') {
+    selectRoom(activeIdx + 1);
+  } else if (e.key === 'ArrowLeft') {
+    selectRoom(activeIdx - 1);
+  } else if (['1', '2', '3', '4'].includes(e.key)) {
+    selectRoom(Number(e.key) - 1);
+  } else if (e.key.toLowerCase() === 'm') {
+    toggleAudio();
+  } else if (e.key === 'Enter' && document.activeElement === document.body) {
+    launchRoom(ROOMS[activeIdx]);
+  }
+});
+
+window.addEventListener('pointermove', (e) => {
+  cursorGlow.style.setProperty('--px', `${e.clientX}px`);
+  cursorGlow.style.setProperty('--py', `${e.clientY}px`);
+});
+
+for (const r of ROOMS) {
+  const img = new Image();
+  img.src = r.cover;
+}
+
+window.addEventListener('pageshow', () => {
+  launchCurtain.classList.remove('is-visible');
+  applyStaticCopy(getLang());
+});
+
+const canvas = document.getElementById('dustCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particles = Array.from({ length: 48 }, (_, i) => ({
+    x: ((i * 97.3) % 100) * (canvas.width / 100),
+    y: ((i * 61.7) % 100) * (canvas.height / 100),
+    r: 0.7 + (i % 4) * 0.45,
+    vx: (i % 2 === 0 ? 1 : -1) * (0.07 + (i % 5) * 0.03),
+    vy: -0.05 - (i % 3) * 0.05,
+    a: 0.14 + (i % 5) * 0.05,
+  }));
+}
+
+function tickDust() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '224,173,72';
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.y < -10) p.y = canvas.height + 10;
+    if (p.x < -10) p.x = canvas.width + 10;
+    if (p.x > canvas.width + 10) p.x = -10;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${rgb}, ${p.a})`;
+    ctx.fill();
+  }
+  window.requestAnimationFrame(tickDust);
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+tickDust();
+
+stageBgA.style.backgroundImage = `url('${ROOMS[0].cover}')`;
+lastCover = ROOMS[0].cover;
+subscribeLang((lang) => applyStaticCopy(lang));

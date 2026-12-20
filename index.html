@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Room Zero Escape — Colección editorial de escape rooms psicológicos en 3D y expedientes ilustrados 2D jugables directamente en tu navegador (ES / EN)."
+    />
+    <meta name="theme-color" content="#050608" />
+    <link rel="canonical" href="https://roomzeroescape.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Room Zero Escape" />
+    <meta property="og:title" content="Room Zero Escape — Escape Rooms Psicológicos 3D y 2D" />
+    <meta property="og:description" content="Cuatro habitaciones 3D y expedientes ilustrados 2D con iluminación interactiva, narración bilingüe ES/EN y giros psicológicos inolvidables." />
+    <meta property="og:url" content="https://roomzeroescape.com/" />
+    <meta property="og:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Room Zero Escape — Pasillo oscuro con puerta entreabierta y haz de luz dorada" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Room Zero Escape — Escape Rooms Psicológicos 3D y 2D" />
+    <meta name="twitter:description" content="Cuatro habitaciones 3D y expedientes ilustrados 2D con narración bilingüe ES/EN directamente en tu navegador." />
+    <meta name="twitter:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Room Zero Escape — Escape Rooms Psicológicos 3D</title>
+    <link rel="stylesheet" href="./styles.css?v=mobile2" />
+  </head>
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-a"></div>
+      <div class="ambient-orb ambient-orb-b"></div>
+      <div class="ambient-beam"></div>
+      <svg class="ambient-reticle" id="ambientReticle" viewBox="0 0 600 600" fill="none">
+        <circle cx="300" cy="300" r="278" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 10" />
+        <circle cx="300" cy="300" r="218" stroke="currentColor" stroke-width="0.7" />
+        <circle cx="300" cy="300" r="154" stroke="currentColor" stroke-width="0.5" stroke-dasharray="18 14" />
+        <line x1="300" y1="6" x2="300" y2="594" stroke="currentColor" stroke-width="0.4" />
+        <line x1="6" y1="300" x2="594" y2="300" stroke="currentColor" stroke-width="0.4" />
+      </svg>
+    </div>
+    <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <div class="grain-layer" aria-hidden="true"></div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <ellipse cx="18" cy="18" rx="11.2" ry="13.8" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.95" />
+            <ellipse cx="18" cy="18" rx="14.2" ry="15.8" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.45" />
+            <line x1="18" y1="5" x2="18" y2="31" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.88" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="2" fill="#050608" stroke="currentColor" stroke-width="1.25" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Room Zero</span>
+          <span class="brand-sub">Escape Rooms 3D</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#filosofia">La experiencia</a>
+        <a href="/salas/">Cámaras 3D</a>
+        <a href="/expedientes/">Expedientes 2D</a>
+        <a href="#como-funciona">Cómo se juega</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="audio-pill is-on" id="audioToggleBtn" aria-pressed="true" title="Silenciar/activar atmósfera sonora (M)">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="audioToggleLabel">Sonando</span>
+        </button>
+        <span class="header-sep" aria-hidden="true"></span>
+        <span id="langLeverSlot" class="lang-lever-slot"></span>
+        <span class="header-sep header-sep-progress" aria-hidden="true"></span>
+        <span class="header-progress" id="headerProgress" title="Progreso guardado en este navegador">
+          <span id="headerProgressText">0 / 4 resueltas</span>
+        </span>
+        <a class="nav-cta" href="/salas/">
+          <span id="headerCatalogCta">Entrar al catálogo</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Abrir menú de navegación"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Menú móvil" hidden>
+        <a href="#filosofia">La experiencia</a>
+        <a href="/salas/">Cámaras 3D</a>
+        <a href="/expedientes/">Expedientes 2D</a>
+        <a href="#como-funciona">Cómo se juega</a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg is-active" id="heroBgA" aria-hidden="true"></div>
+      <div class="hero-bg" id="heroBgB" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Colección Interactiva · 3D en Navegador · ES / EN</span>
+        </div>
+
+        <h1 class="hero-title">
+          Cuatro habitaciones.<br />
+          <em>Cuatro mentiras.</em>
+        </h1>
+
+        <p class="hero-lead">
+          <strong>Room Zero Escape</strong> es una colección independiente de escape rooms psicológicos en 3D. Sin descargas, sin registros ni distracciones: solo tu ingenio, una fuente de luz y la verdad esperando tras cada puerta sellada.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn-gold" href="/salas/">
+            <span>Explorar Cámaras 3D</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn-ghost" href="/expedientes/">
+            <span>Abrir Expedientes 2D</span>
+          </a>
+        </div>
+
+        <!-- Live active backdrop caption -->
+        <div class="hero-slide-meta">
+          <span class="slide-dots" id="slideDots" role="tablist" aria-label="Cambiar escena de fondo"></span>
+          <span class="slide-caption" id="slideCaption">01 · El Juicio de Anubis — Antiguo Egipto</span>
+        </div>
+      </div>
+
+      <!-- Bottom telemetry strip -->
+      <div class="telemetry-strip">
+        <div class="telemetry-item">
+          <span class="telemetry-val">04</span>
+          <span class="telemetry-lbl">Escape rooms completos</span>
+        </div>
+        <div class="telemetry-sep"></div>
+        <div class="telemetry-item">
+          <span class="telemetry-val">12</span>
+          <span class="telemetry-lbl">Cámaras 3D conectadas</span>
+        </div>
+        <div class="telemetry-sep"></div>
+        <div class="telemetry-item">
+          <span class="telemetry-val">39</span>
+          <span class="telemetry-lbl">Puzles interconectados</span>
+        </div>
+        <div class="telemetry-sep"></div>
+        <div class="telemetry-item">
+          <span class="telemetry-val">60<small>min+</small></span>
+          <span class="telemetry-lbl">Reto flexible por historia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PHILOSOPHY / WHAT MAKES IT UNIQUE -->
+    <section class="section" id="filosofia">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">La filosofía de Room Zero</span>
+          <h2 class="section-title">No es solo escapar.<br />Es entender por qué entraste.</h2>
+          <p class="section-desc">
+            Cada sala está construida como un pequeño thriller interactivo donde la atmósfera, el sonido y la iluminación son parte real de los enigmas.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <img class="pillar-bg" src="/covers/pillar-light.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="pillar-scrim pillar-scrim-light" aria-hidden="true"></div>
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <div class="pillar-content">
+              <div class="pillar-head-row">
+                <span class="pillar-kicker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+                  Óptica interactiva
+                </span>
+              </div>
+              <h3>La luz revela el enigma</h3>
+              <p>
+                Apagar los focos no es estética: es mecánica. Cada sala incorpora su propia herramienta —<strong>ultravioleta</strong>, <strong>luz roja de revelado</strong>, <strong>visor térmico</strong> o <strong>bengala química verde</strong>— para desvelar pistas invisibles a simple vista.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img class="pillar-bg" src="/covers/pillar-timer.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <div class="pillar-content">
+              <div class="pillar-head-row">
+                <span class="pillar-kicker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Ritmo flexible
+                </span>
+              </div>
+              <h3>60 minutos sin bloqueo</h3>
+              <p>
+                El cronómetro marca una hora de desafío, pero si lo superas pasa a tiempo extra sin expulsarte. Además, cuentas con <strong>3 niveles progresivos de pistas</strong> por cada prueba para avanzar a tu ritmo.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img class="pillar-bg" src="/covers/pillar-twist.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <div class="pillar-content">
+              <div class="pillar-head-row">
+                <span class="pillar-kicker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Narrativa oculta
+                </span>
+              </div>
+              <h3>Giros psicológicos</h3>
+              <p>
+                Ninguna sala termina como empieza. Las notas, informes y grabaciones te empujan en una dirección… hasta que el último descubrimiento reescribe toda la historia desde dentro.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img class="pillar-bg" src="/covers/pillar-audio.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <span class="pillar-num" aria-hidden="true">04</span>
+            <div class="pillar-content">
+              <div class="pillar-head-row">
+                <span class="pillar-kicker">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>
+                  Acústica física
+                </span>
+              </div>
+              <h3>Audio físico y realista</h3>
+              <p>
+                Sin pitidos artificiales: el motor de sonido sintetiza en tiempo real <strong>lluvia sobre tablones</strong>, fuego en braseros, relés eléctricos, madera crujiendo, válvulas de oxígeno y reverberación arquitectónica.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE 4 ESCAPE ROOMS -->
+    <section class="section section-alt" id="salas">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <span class="section-kicker">Cámaras 3D · Archivo Completo</span>
+            <h2 class="section-title">Cuatro mundos totalmente distintos</h2>
+          </div>
+          <a class="btn-ghost" href="/salas/">
+            <span>Abrir selector interactivo</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="showcase-grid" id="showcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW TO PLAY -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Guía rápida</span>
+          <h2 class="section-title">Así se juega en tres pasos</h2>
+        </div>
+
+        <div class="steps-row">
+          <article class="step-card reveal">
+            <img class="step-bg" src="/covers/step-choose.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="step-scrim" aria-hidden="true"></div>
+            <div class="step-content">
+              <div class="step-head-row">
+                <span class="step-index">Paso 01</span>
+                <span class="step-roman">I</span>
+              </div>
+              <h3>Elige tu atmósfera</h3>
+              <p>Entra al selector visual, compara dificultad y mecánicas en cada expediente y abre la sala que más te atraiga. Tu progreso se guarda automáticamente en el navegador.</p>
+            </div>
+          </article>
+          <article class="step-card reveal">
+            <img class="step-bg" src="/covers/step-light.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="step-scrim" aria-hidden="true"></div>
+            <div class="step-content">
+              <div class="step-head-row">
+                <span class="step-index">Paso 02</span>
+                <span class="step-roman">II</span>
+              </div>
+              <h3>Observa, oscurece y prueba</h3>
+              <p>Muévete entre estaciones, recoge objetos clave y juega con las fuentes de luz. Muchas notas dicen una cosa bajo luz blanca y revelan la verdad bajo su herramienta especial.</p>
+            </div>
+          </article>
+          <article class="step-card reveal">
+            <img class="step-bg" src="/covers/step-reveal.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="step-scrim" aria-hidden="true"></div>
+            <div class="step-content">
+              <div class="step-head-row">
+                <span class="step-index">Paso 03</span>
+                <span class="step-roman">III</span>
+              </div>
+              <h3>Desbloquea la revelación</h3>
+              <p>Cada sala culmina en una puerta sellada que abre un giro narrativo distinto. Completa las cuatro para alcanzar el <strong>4 / 4</strong> en tu registro personal del catálogo.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="controls-strip reveal">
+          <span class="controls-title">Controles universales</span>
+          <div class="keycap-list">
+            <span><kbd>Ratón</kbd> Apuntar linterna e interactuar</span>
+            <span><kbd>F</kbd> Linterna principal</span>
+            <span><kbd>B</kbd> Luz de sala / Generador</span>
+            <span><kbd>U</kbd> Herramienta especial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-banner">
+      <div class="container cta-banner-inner reveal">
+        <span class="section-kicker">Listo cuando tú lo estés</span>
+        <h2 class="cta-banner-title">¿Preparado para descubrir qué hay al otro lado de la puerta?</h2>
+        <p class="cta-banner-desc">
+          Elige entre Egipto, un sanatorio de 1954, una cápsula en órbita o un refugio en cuarentena.
+        </p>
+        <a class="btn-gold btn-lg" href="/salas/">
+          <span>Ir al selector de salas</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-title">Room Zero Escape</span>
+          <span class="footer-copy">Experiencia web independiente · Cámaras 3D y Expedientes 2D · roomzeroescape.com</span>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="/salas/">Selector de salas</a>
+          <a href="/games/anubis/">Anubis</a>
+          <a href="/games/sanatorio/">Sanatorio</a>
+          <a href="/games/orbita/">Órbita Muerta</a>
+          <a href="/games/refugio/">Último Refugio</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js?v=mobile1"></script>
+  </body>
+</html>

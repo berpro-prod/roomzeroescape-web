@@ -1,0 +1,46 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "transcript": "Cierra la puerta despacio. <short pause> Si el silencio te incomoda, es que todavía no has escuchado lo que esconden las paredes de esta sala. <short pause> Observa la luz… <short pause> y no confíes en el primer expediente.",
+  "voices": [
+    {
+      "id": "charon",
+      "name": "Charon",
+      "gender": "Masculina",
+      "profile": "Grave, serena e inquietante",
+      "bestFor": "Narrador clásico de misterio / expedientes",
+      "file": "./samples/charon.wav"
+    },
+    {
+      "id": "algenib",
+      "name": "Algenib",
+      "gender": "Masculina",
+      "profile": "Rasgada, cinematográfica y tensa",
+      "bestFor": "Supervivencia / thriller psicológico intenso",
+      "file": "./samples/algenib.wav"
+    },
+    {
+      "id": "enceladus",
+      "name": "Enceladus",
+      "gender": "Masculina",
+      "profile": "Susurrante y atmosférica",
+      "bestFor": "Terror sutil / pasillos y grabaciones nocturnas",
+      "file": "./samples/enceladus.wav"
+    },
+    {
+      "id": "kore",
+      "name": "Kore",
+      "gender": "Femenina",
+      "profile": "Firme, fría y precisa",
+      "bestFor": "Órbita Muerta / protocolos clínicos y giros",
+      "file": "./samples/kore.wav"
+    },
+    {
+      "id": "aoede",
+      "name": "Aoede",
+      "gender": "Femenina",
+      "profile": "Cálida, íntima e hipnótica",
+      "bestFor": "Narrativa psicológica envolvente y elegante",
+      "file": "./samples/aoede.wav"
+    }
+  ]
+}
