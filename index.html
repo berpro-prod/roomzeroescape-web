@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Room Zero Escape — Colección editorial de escape rooms psicológicos en 3D y expedientes ilustrados 2D jugables directamente en tu navegador (ES / EN)."
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Room Zero Escape" />
     <meta property="og:title" content="Room Zero Escape — Escape Rooms Psicológicos 3D y 2D" />
-    <meta property="og:description" content="Cuatro habitaciones 3D y expedientes ilustrados 2D con iluminación interactiva, narración bilingüe ES/EN y giros psicológicos inolvidables." />
+    <meta property="og:description" content="Ocho habitaciones 3D y expedientes ilustrados 2D con iluminación interactiva, narración bilingüe ES/EN y giros psicológicos inolvidables." />
     <meta property="og:url" content="https://roomzeroescape.com/" />
     <meta property="og:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
     <meta property="og:image:alt" content="Room Zero Escape — Pasillo oscuro con puerta entreabierta y haz de luz dorada" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Room Zero Escape — Escape Rooms Psicológicos 3D y 2D" />
-    <meta name="twitter:description" content="Cuatro habitaciones 3D y expedientes ilustrados 2D con narración bilingüe ES/EN directamente en tu navegador." />
+    <meta name="twitter:description" content="Ocho habitaciones 3D y expedientes ilustrados 2D con narración bilingüe ES/EN directamente en tu navegador." />
     <meta name="twitter:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,7 @@
       rel="stylesheet"
     />
     <title>Room Zero Escape — Escape Rooms Psicológicos 3D</title>
-    <link rel="stylesheet" href="./styles.css?v=mobile2" />
+    <link rel="stylesheet" href="./styles.css?v=neon1" />
   </head>
   <body>
     <div class="ambient-backdrop" aria-hidden="true">
@@ -77,7 +77,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="audio-pill is-on" id="audioToggleBtn" aria-pressed="true" title="Silenciar/activar atmósfera sonora (M)">
+        <button type="button" class="audio-pill is-on" id="audioToggleBtn" aria-pressed="true" aria-label="Sonido activado — Silenciar atmósfera sonora (M)" title="Silenciar/activar atmósfera sonora (M)">
           <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="audioToggleLabel">Sonando</span>
         </button>
@@ -85,7 +85,7 @@
         <span id="langLeverSlot" class="lang-lever-slot"></span>
         <span class="header-sep header-sep-progress" aria-hidden="true"></span>
         <span class="header-progress" id="headerProgress" title="Progreso guardado en este navegador">
-          <span id="headerProgressText">0 / 4 resueltas</span>
+          <span id="headerProgressText">0 / 8 resueltas</span>
         </span>
         <a class="nav-cta" href="/salas/">
           <span id="headerCatalogCta">Entrar al catálogo</span>
@@ -144,7 +144,7 @@
 
         <!-- Live active backdrop caption -->
         <div class="hero-slide-meta">
-          <span class="slide-dots" id="slideDots" role="tablist" aria-label="Cambiar escena de fondo"></span>
+          <span class="slide-dots" id="slideDots" role="group" aria-label="Cambiar escena de fondo"></span>
           <span class="slide-caption" id="slideCaption">01 · El Juicio de Anubis — Antiguo Egipto</span>
         </div>
       </div>
@@ -198,7 +198,7 @@
               </div>
               <h3>La luz revela el enigma</h3>
               <p>
-                Apagar los focos no es estética: es mecánica. Cada sala incorpora su propia herramienta —<strong>ultravioleta</strong>, <strong>luz roja de revelado</strong>, <strong>visor térmico</strong> o <strong>bengala química verde</strong>— para desvelar pistas invisibles a simple vista.
+                Apagar los focos no es estética: es mecánica. Cada sala incorpora su propia herramienta —<strong>ultravioleta</strong>, <strong>filtros CMY</strong>, <strong>sónar acústico</strong>, <strong>sombras kintsugi</strong> o <strong>agua refractiva</strong>— para desvelar pistas invisibles.
               </p>
             </div>
           </article>
@@ -216,7 +216,7 @@
               </div>
               <h3>60 minutos sin bloqueo</h3>
               <p>
-                El cronómetro marca una hora de desafío, pero si lo superas pasa a tiempo extra sin expulsarte. Además, cuentas con <strong>3 niveles progresivos de pistas</strong> por cada prueba para avanzar a tu ritmo.
+                El cronómetro marca una hora de desafío, pero si lo superas pasa a tiempo extra sin expulsarte. Además, cuentas con <strong>niveles progresivos de pistas</strong> para avanzar a tu ritmo.
               </p>
             </div>
           </article>
@@ -252,7 +252,7 @@
               </div>
               <h3>Audio físico y realista</h3>
               <p>
-                Sin pitidos artificiales: el motor de sonido sintetiza en tiempo real <strong>lluvia sobre tablones</strong>, fuego en braseros, relés eléctricos, madera crujiendo, válvulas de oxígeno y reverberación arquitectónica.
+                Sin pitidos artificiales: el motor de sonido sintetiza en tiempo real <strong>lluvia sobre tablones</strong>, fuego en braseros, sónar abisal, órgano de catedral, koto eléctrico y reverberación arquitectónica.
               </p>
             </div>
           </article>
@@ -362,14 +362,19 @@
         <div class="footer-links">
           <a href="#inicio">Inicio</a>
           <a href="/salas/">Selector de salas</a>
+          <a href="/expedientes/">Expedientes 2D</a>
           <a href="/games/anubis/">Anubis</a>
           <a href="/games/sanatorio/">Sanatorio</a>
           <a href="/games/orbita/">Órbita Muerta</a>
           <a href="/games/refugio/">Último Refugio</a>
+          <a href="/games/nitrato/">Nitrato 89</a>
+          <a href="/games/presion/">Presión Cero</a>
+          <a href="/games/kintsugi/">Kintsugi</a>
+          <a href="/games/requiem/">Réquiem</a>
         </div>
       </div>
     </footer>
 
-    <script type="module" src="./app.js?v=rooms8"></script>
+    <script type="module" src="./app.js?v=neon1"></script>
   </body>
 </html>

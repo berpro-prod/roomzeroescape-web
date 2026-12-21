@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#050608" />
     <meta
       name="description"
@@ -30,7 +30,7 @@
       rel="stylesheet"
     />
     <title>Expedientes 2D — Room Zero Escape</title>
-    <link rel="stylesheet" href="./styles.css?v=mobile2" />
+    <link rel="stylesheet" href="./styles.css?v=neon1" />
   </head>
   <body>
     <div class="exp-ambient" aria-hidden="true">
@@ -74,14 +74,14 @@
       </nav>
 
       <div class="exp-header-right">
-        <button type="button" class="audio-pill is-on" id="audioToggleBtn" aria-pressed="true" title="Silenciar/activar atmósfera sonora (M)">
+        <button type="button" class="audio-pill is-on" id="audioToggleBtn" aria-pressed="true" aria-label="Sonando — Silenciar/activar atmósfera sonora (M)" title="Silenciar/activar atmósfera sonora (M)">
           <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="audioToggleLabel">Sonando</span>
         </button>
         <span class="exp-sep" aria-hidden="true"></span>
         <span id="langLeverSlot" class="exp-lang-slot"></span>
         <span class="exp-sep exp-sep-progress" aria-hidden="true"></span>
-        <span class="exp-progress" id="expProgress">0 / 1 resueltos</span>
+        <span class="exp-progress" id="expProgress">0 / 2 resueltos</span>
       </div>
     </header>
 
@@ -105,6 +105,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./app.js?v=mobile1"></script>
+    <script type="module" src="./app.js?v=neon1"></script>
   </body>
 </html>

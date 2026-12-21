@@ -1,5 +1,5 @@
-import { audioEngine } from '/audio-engine.js';
-import { getLang, mountLangLever, subscribeLang } from '/lang-lever.js';
+import { audioEngine } from '/audio-engine.js?v=neon1';
+import { getLang, mountLangLever, subscribeLang } from '/lang-lever.js?v=neon1';
 
 const CASES = [
   {
@@ -102,6 +102,8 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: 'Expedientes Ilustrados 2D',
     nav: ['Inicio', 'Cámaras 3D', 'Expedientes 2D'],
+    navAria: 'Secciones de Room Zero',
+    gridAria: 'Casos ilustrados 2D',
     audioOn: 'Sonando',
     audioOff: 'Silenciado',
     audioTitle: 'Silenciar/activar atmósfera sonora (M)',
@@ -124,6 +126,8 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: 'Illustrated 2D Cases',
     nav: ['Home', '3D Chambers', '2D Cases'],
+    navAria: 'Room Zero sections',
+    gridAria: 'Illustrated 2D cases',
     audioOn: 'Audio on',
     audioOff: 'Muted',
     audioTitle: 'Mute/unmute ambient audio (M)',
@@ -167,15 +171,33 @@ const audioToggleLabel = document.getElementById('audioToggleLabel');
 const casesGrid = document.getElementById('casesGrid');
 const expProgress = document.getElementById('expProgress');
 
-audioEngine.subscribe((on) => {
+function syncAudioButton(on, lang = currentLang) {
   if (!audioToggleBtn) return;
+  const copy = COPY[lang];
+  const stateLabel = on ? copy.audioOn : copy.audioOff;
   audioToggleBtn.classList.toggle('is-on', on);
   audioToggleBtn.setAttribute('aria-pressed', String(on));
-  if (audioToggleLabel) audioToggleLabel.textContent = on ? COPY[currentLang].audioOn : COPY[currentLang].audioOff;
+  audioToggleBtn.title = copy.audioTitle;
+  audioToggleBtn.setAttribute('aria-label', `${stateLabel} — ${copy.audioTitle}`);
+  if (audioToggleLabel) audioToggleLabel.textContent = stateLabel;
+}
+
+audioEngine.subscribe((on) => {
+  syncAudioButton(on, currentLang);
 });
 
 audioToggleBtn?.addEventListener('click', () => audioEngine.toggle('anubis'));
 window.addEventListener('keydown', (e) => {
+  if (
+    e.metaKey ||
+    e.ctrlKey ||
+    e.altKey ||
+    e.repeat ||
+    /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) ||
+    e.target?.isContentEditable
+  ) {
+    return;
+  }
   if (e.key.toLowerCase() === 'm') audioEngine.toggle('anubis');
 });
 
@@ -195,11 +217,12 @@ function render(lang = currentLang) {
   };
   set('.exp-brand-title', copy.brandTitle);
   set('.exp-brand-sub', copy.brandSub);
+  const navEl = document.querySelector('.exp-nav');
+  if (navEl) navEl.setAttribute('aria-label', copy.navAria);
   document.querySelectorAll('.exp-nav a').forEach((a, i) => {
     if (copy.nav[i]) a.textContent = copy.nav[i];
   });
-  if (audioToggleBtn) audioToggleBtn.title = copy.audioTitle;
-  if (audioToggleLabel) audioToggleLabel.textContent = audioEngine.enabled ? copy.audioOn : copy.audioOff;
+  syncAudioButton(audioEngine.enabled, lang);
 
   set('.exp-kicker', copy.kicker);
   const titleEl = document.querySelector('.exp-title');
@@ -212,6 +235,7 @@ function render(lang = currentLang) {
   if (fLinks[0]) fLinks[0].textContent = copy.footer3d;
   if (fLinks[1]) fLinks[1].textContent = copy.footerHome;
 
+  if (casesGrid) casesGrid.setAttribute('aria-label', copy.gridAria);
   casesGrid.innerHTML = '';
   let done = 0;
   let liveCount = 0;
@@ -229,7 +253,7 @@ function render(lang = currentLang) {
 
     const badgeCls = st.kind === 'done' ? ' is-done' : st.kind === 'live' || st.kind === 'progress' ? ' is-live' : '';
     el.innerHTML = `
-      <img class="case-bg" src="${c.cover}" alt="${t.title}" />
+      <img class="case-bg" src="${c.cover}" alt="" />
       <div class="case-scrim"></div>
       <div class="case-top">
         <span class="case-num">${c.num}</span>
@@ -245,8 +269,17 @@ function render(lang = currentLang) {
         </div>
       </div>
     `;
-    if (c.live) {
-      el.addEventListener('click', () => audioEngine.playLaunch());
+    if (c.live && c.href) {
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (audioEngine.enabled) {
+          e.preventDefault();
+          audioEngine.playLaunch();
+          window.setTimeout(() => {
+            window.location.href = c.href;
+          }, 160);
+        }
+      });
     }
     casesGrid.appendChild(el);
   }
@@ -255,7 +288,9 @@ function render(lang = currentLang) {
 }
 
 subscribeLang((lang) => render(lang));
-window.addEventListener('pageshow', () => render(getLang()));
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) render(getLang());
+});
 
 // === LIVING AMBIENT DUST, CURSOR GLOW & RETICLE PARALLAX ===
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -266,7 +301,7 @@ if (!reducedMotion) {
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (!cursorGlow) return;
+      if (e.pointerType === 'touch' || !cursorGlow) return;
       cursorGlow.style.setProperty('--px', `${e.clientX}px`);
       cursorGlow.style.setProperty('--py', `${e.clientY}px`);
     },
@@ -334,7 +369,24 @@ if (!reducedMotion) {
     });
 
     let t = 0;
+    let rafId = 0;
+
+    function startLoop() {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
     function frame() {
+      rafId = 0;
+      if (document.hidden) return;
       t += 1;
       smoothScroll += (scrollY - smoothScroll) * 0.08;
       if (reticle) {
@@ -377,8 +429,14 @@ if (!reducedMotion) {
           ctx.fill();
         }
       }
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
+
+    startLoop();
   }
 }

@@ -1,5 +1,5 @@
-import { audioEngine } from './audio-engine.js';
-import { getLang, mountLangLever, subscribeLang } from './lang-lever.js';
+import { audioEngine } from './audio-engine.js?v=neon1';
+import { getLang, mountLangLever, subscribeLang } from './lang-lever.js?v=neon1';
 
 const ROOMS = [
   {
@@ -211,9 +211,16 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: 'Escape Rooms 3D',
     nav: ['La experiencia', 'Cámaras 3D', 'Expedientes 2D', 'Cómo se juega'],
+    navAria: 'Navegación principal',
+    mobileNavAria: 'Menú móvil',
+    menuOpenAria: 'Abrir menú de navegación',
+    menuCloseAria: 'Cerrar menú de navegación',
+    slideDotsAria: 'Cambiar escena de fondo',
     audioOn: 'Sonando',
     audioOff: 'Silenciado',
     audioTitle: 'Silenciar/activar atmósfera sonora (M)',
+    audioAriaOn: 'Sonido activado — Silenciar atmósfera sonora (M)',
+    audioAriaOff: 'Sonido silenciado — Activar atmósfera sonora (M)',
     progressTitle: 'Progreso guardado en este navegador',
     progress: (d, t) => `${d} / ${t} resueltas`,
     headerCta: 'Entrar al catálogo',
@@ -284,7 +291,19 @@ const COPY = {
     ctaDesc: 'Desde Egipto, Berlín 1989 y la Fosa de las Marianas hasta Kioto 2145 y una catedral inundada.',
     ctaBtn: 'Ir al selector de salas',
     footerCopy: 'Experiencia web independiente · Cámaras 3D y Expedientes 2D · roomzeroescape.com',
-    footerLinks: ['Inicio', 'Selector de salas', 'Anubis', 'Sanatorio', 'Órbita Muerta', 'Último Refugio'],
+    footerLinks: [
+      'Inicio',
+      'Selector de salas',
+      'Expedientes 2D',
+      'Anubis',
+      'Sanatorio',
+      'Órbita Muerta',
+      'Último Refugio',
+      'Nitrato 89',
+      'Presión Cero',
+      'Kintsugi',
+      'Réquiem',
+    ],
     statusNew: 'Sin iniciar',
     statusDone: 'Completada',
     statusProg: (s) => `En curso${s}`,
@@ -298,9 +317,16 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: '3D Escape Rooms',
     nav: ['Experience', '3D Chambers', '2D Cases', 'How to play'],
+    navAria: 'Main navigation',
+    mobileNavAria: 'Mobile menu',
+    menuOpenAria: 'Open navigation menu',
+    menuCloseAria: 'Close navigation menu',
+    slideDotsAria: 'Change background scene',
     audioOn: 'Audio on',
     audioOff: 'Muted',
     audioTitle: 'Mute/unmute ambient audio (M)',
+    audioAriaOn: 'Audio on — Mute ambient audio (M)',
+    audioAriaOff: 'Audio muted — Unmute ambient audio (M)',
     progressTitle: 'Progress saved in this browser',
     progress: (d, t) => `${d} / ${t} solved`,
     headerCta: 'Enter catalog',
@@ -371,7 +397,19 @@ const COPY = {
     ctaDesc: 'From Egypt, Berlin 1989, and the Mariana Trench to Kyoto 2145 and a sunken cathedral.',
     ctaBtn: 'Go to room selector',
     footerCopy: 'Independent web experience · 3D Chambers & 2D Cases · roomzeroescape.com',
-    footerLinks: ['Home', 'Room selector', 'Anubis', 'Sanatorium', 'Dead Orbit', 'Last Refuge'],
+    footerLinks: [
+      'Home',
+      'Room selector',
+      '2D Cases',
+      'Anubis',
+      'Sanatorium',
+      'Dead Orbit',
+      'Last Refuge',
+      'Silver Nitrate 89',
+      'Zero Pressure',
+      'Kintsugi',
+      'Glass Requiem',
+    ],
     statusNew: 'Not started',
     statusDone: 'Completed',
     statusProg: (s) => `In progress${s}`,
@@ -386,6 +424,8 @@ let currentLang = getLang();
 let slideIdx = 0;
 let frontIsA = true;
 let slideTimer = null;
+let cachedAccentRgb = ROOMS[0].accentRgb;
+const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function getStatus(room, lang) {
   const c = COPY[lang];
@@ -407,6 +447,9 @@ function getStatus(room, lang) {
 }
 
 const siteHeader = document.getElementById('siteHeader');
+const siteNav = document.querySelector('.site-nav');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileNavDrawer = document.getElementById('mobileNavDrawer');
 const headerProgress = document.getElementById('headerProgress');
 const headerProgressText = document.getElementById('headerProgressText');
 const headerCatalogCta = document.getElementById('headerCatalogCta');
@@ -425,6 +468,22 @@ function setHTML(el, val) {
   if (el) el.innerHTML = val;
 }
 
+function updateAudioButton(on, lang = currentLang) {
+  if (!audioToggleBtn) return;
+  const c = COPY[lang];
+  audioToggleBtn.classList.toggle('is-on', on);
+  audioToggleBtn.setAttribute('aria-pressed', String(on));
+  audioToggleBtn.title = c.audioTitle;
+  audioToggleBtn.setAttribute('aria-label', on ? c.audioAriaOn : c.audioAriaOff);
+  setText(audioToggleLabel, on ? c.audioOn : c.audioOff);
+}
+
+function updateMobileMenuAria(open, lang = currentLang) {
+  if (!mobileMenuBtn) return;
+  const c = COPY[lang];
+  mobileMenuBtn.setAttribute('aria-label', open ? c.menuCloseAria : c.menuOpenAria);
+}
+
 function updateProgress(lang = currentLang) {
   let done = 0;
   for (const r of ROOMS) {
@@ -441,12 +500,14 @@ function applyLangToDom(lang) {
 
   setText(document.querySelector('.site-header .brand-title'), c.brandTitle);
   setText(document.querySelector('.site-header .brand-sub'), c.brandSub);
+  if (siteNav) siteNav.setAttribute('aria-label', c.navAria);
+  if (mobileNavDrawer) mobileNavDrawer.setAttribute('aria-label', c.mobileNavAria);
+  updateMobileMenuAria(mobileMenuBtn?.getAttribute('aria-expanded') === 'true', lang);
   document.querySelectorAll('.site-nav a, .mobile-nav-drawer a').forEach((a, i) => {
     const label = c.nav[i % c.nav.length];
     if (label) a.textContent = label;
   });
-  if (audioToggleBtn) audioToggleBtn.title = c.audioTitle;
-  setText(audioToggleLabel, audioEngine.enabled ? c.audioOn : c.audioOff);
+  updateAudioButton(audioEngine.enabled, lang);
   if (headerProgress) headerProgress.title = c.progressTitle;
   setText(headerCatalogCta, c.headerCta);
 
@@ -489,7 +550,7 @@ function applyLangToDom(lang) {
     if (!s) return;
     setText(card.querySelector('.step-index'), s.idx);
     setText(card.querySelector('h3'), s.h3);
-    setText(card.querySelector('p'), s.p);
+    setHTML(card.querySelector('p'), s.p);
   });
 
   setText(document.querySelector('.controls-title'), c.controlsTitle);
@@ -508,6 +569,7 @@ function applyLangToDom(lang) {
     if (c.footerLinks[i]) a.textContent = c.footerLinks[i];
   });
 
+  if (slideDots) slideDots.setAttribute('aria-label', c.slideDotsAria);
   if (slideCaption) slideCaption.textContent = ROOMS[slideIdx].i18n[lang].caption;
   slideDots?.querySelectorAll('.slide-dot').forEach((d, i) => {
     d.setAttribute('aria-label', c.viewBg(ROOMS[i].i18n[lang].title));
@@ -518,10 +580,7 @@ function applyLangToDom(lang) {
 }
 
 audioEngine.subscribe((on) => {
-  if (!audioToggleBtn) return;
-  audioToggleBtn.classList.toggle('is-on', on);
-  audioToggleBtn.setAttribute('aria-pressed', String(on));
-  setText(audioToggleLabel, on ? COPY[currentLang].audioOn : COPY[currentLang].audioOff);
+  updateAudioButton(on, currentLang);
 });
 
 audioToggleBtn?.addEventListener('click', () => {
@@ -533,7 +592,16 @@ mountLangLever(document.getElementById('langLeverSlot'), {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.target?.tagName === 'INPUT') return;
+  if (
+    e.metaKey ||
+    e.ctrlKey ||
+    e.altKey ||
+    e.repeat ||
+    /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) ||
+    e.target?.isContentEditable
+  ) {
+    return;
+  }
   if (e.key.toLowerCase() === 'm') audioEngine.toggle(ROOMS[slideIdx].id);
 });
 
@@ -553,6 +621,7 @@ function setSlide(idx, withFoley = false) {
   outgoing.classList.remove('is-active');
   frontIsA = !frontIsA;
 
+  cachedAccentRgb = r.accentRgb;
   document.documentElement.style.setProperty('--accent', r.accent);
   document.documentElement.style.setProperty('--accent-rgb', r.accentRgb);
   if (slideCaption) slideCaption.textContent = r.i18n[currentLang].caption;
@@ -561,17 +630,18 @@ function setSlide(idx, withFoley = false) {
 
   slideDots.querySelectorAll('.slide-dot').forEach((d, i) => {
     d.classList.toggle('is-active', i === slideIdx);
-    d.setAttribute('aria-selected', String(i === slideIdx));
+    d.setAttribute('aria-pressed', String(i === slideIdx));
   });
+
+  if (prefersReduced && canvas && ctx) drawDust();
 }
 
 ROOMS.forEach((r, i) => {
   const dot = document.createElement('button');
   dot.type = 'button';
   dot.className = `slide-dot${i === 0 ? ' is-active' : ''}`;
-  dot.setAttribute('role', 'tab');
   dot.setAttribute('aria-label', COPY[currentLang].viewBg(r.i18n[currentLang].title));
-  dot.setAttribute('aria-selected', String(i === 0));
+  dot.setAttribute('aria-pressed', String(i === 0));
   dot.addEventListener('click', () => {
     setSlide(i, true);
     restartSlideTimer();
@@ -582,12 +652,16 @@ ROOMS.forEach((r, i) => {
 });
 
 function restartSlideTimer() {
-  if (slideTimer) window.clearInterval(slideTimer);
+  if (slideTimer) {
+    window.clearInterval(slideTimer);
+    slideTimer = null;
+  }
+  if (prefersReduced) return;
   slideTimer = window.setInterval(() => setSlide(slideIdx + 1, false), 6200);
 }
 
 heroBgA.style.backgroundImage = `url('${ROOMS[0].cover}')`;
-restartSlideTimer();
+if (!prefersReduced) restartSlideTimer();
 
 function renderShowcase(forceVisible = false) {
   showcaseGrid.innerHTML = '';
@@ -639,11 +713,11 @@ document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
 const cursorGlow = document.getElementById('cursorGlow');
 window.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return;
   cursorGlow.style.setProperty('--px', `${e.clientX}px`);
   cursorGlow.style.setProperty('--py', `${e.clientY}px`);
 });
 
-const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const ambientReticle = document.getElementById('ambientReticle');
 let scrollYCurrent = window.scrollY || 0;
 let scrollYTarget = scrollYCurrent;
@@ -656,47 +730,54 @@ const canvas = document.getElementById('dustCanvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
 let tPhase = 0;
+let lastWidth = 0;
+let dustRafId = null;
 
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const count = Math.min(130, Math.max(82, Math.round(window.innerWidth / 12)));
-  particles = Array.from({ length: count }, (_, i) => {
-    const tier = i % 10 === 0 ? 'bokeh' : i % 3 === 0 ? 'near' : 'far';
-    return {
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      tier,
-      r:
-        tier === 'bokeh'
-          ? 3.8 + Math.random() * 2.8
-          : tier === 'near'
-            ? 1.7 + Math.random() * 1.4
-            : 0.9 + Math.random() * 1.0,
-      vx: (Math.random() - 0.5) * (tier === 'bokeh' ? 0.42 : tier === 'near' ? 0.34 : 0.18),
-      vy: -(
-        tier === 'bokeh'
-          ? 0.28 + Math.random() * 0.28
-          : tier === 'near'
-            ? 0.22 + Math.random() * 0.24
-            : 0.12 + Math.random() * 0.16
-      ),
-      a:
-        tier === 'bokeh'
-          ? 0.24 + Math.random() * 0.16
-          : tier === 'near'
-            ? 0.42 + Math.random() * 0.28
-            : 0.24 + Math.random() * 0.2,
-      depth: tier === 'bokeh' ? 0.28 : tier === 'near' ? 0.18 : 0.08,
-      swayAmp: tier === 'bokeh' ? 0.24 : tier === 'near' ? 0.18 : 0.09,
-      twinkleSpeed: 0.018 + Math.random() * 0.022,
-      phase: Math.random() * Math.PI * 2,
-      bright: i % 4 === 0,
-    };
-  });
+  if (!particles.length || Math.abs(window.innerWidth - lastWidth) > 20) {
+    lastWidth = window.innerWidth;
+    const count = Math.min(130, Math.max(82, Math.round(window.innerWidth / 12)));
+    particles = Array.from({ length: count }, (_, i) => {
+      const tier = i % 10 === 0 ? 'bokeh' : i % 3 === 0 ? 'near' : 'far';
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        tier,
+        r:
+          tier === 'bokeh'
+            ? 3.8 + Math.random() * 2.8
+            : tier === 'near'
+              ? 1.7 + Math.random() * 1.4
+              : 0.9 + Math.random() * 1.0,
+        vx: (Math.random() - 0.5) * (tier === 'bokeh' ? 0.42 : tier === 'near' ? 0.34 : 0.18),
+        vy: -(
+          tier === 'bokeh'
+            ? 0.28 + Math.random() * 0.28
+            : tier === 'near'
+              ? 0.22 + Math.random() * 0.24
+              : 0.12 + Math.random() * 0.16
+        ),
+        a:
+          tier === 'bokeh'
+            ? 0.24 + Math.random() * 0.16
+            : tier === 'near'
+              ? 0.42 + Math.random() * 0.28
+              : 0.24 + Math.random() * 0.2,
+        depth: tier === 'bokeh' ? 0.28 : tier === 'near' ? 0.18 : 0.08,
+        swayAmp: tier === 'bokeh' ? 0.24 : tier === 'near' ? 0.18 : 0.09,
+        twinkleSpeed: 0.018 + Math.random() * 0.022,
+        phase: Math.random() * Math.PI * 2,
+        bright: i % 4 === 0,
+      };
+    });
+  }
+  if (prefersReduced) drawDust();
 }
 
 function drawDust() {
+  dustRafId = null;
   tPhase += 1;
   scrollYCurrent += (scrollYTarget - scrollYCurrent) * 0.07;
 
@@ -707,7 +788,7 @@ function drawDust() {
   }
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '224, 173, 72';
+  const rgb = cachedAccentRgb || '224, 173, 72';
   const h = canvas.height + 40;
 
   for (const p of particles) {
@@ -744,25 +825,50 @@ function drawDust() {
       ctx.fill();
     }
   }
-  window.requestAnimationFrame(drawDust);
+
+  if (!prefersReduced && !document.hidden) {
+    dustRafId = window.requestAnimationFrame(drawDust);
+  }
+}
+
+function startDustLoop() {
+  if (prefersReduced || document.hidden || dustRafId !== null) return;
+  dustRafId = window.requestAnimationFrame(drawDust);
+}
+
+function stopDustLoop() {
+  if (dustRafId !== null) {
+    window.cancelAnimationFrame(dustRafId);
+    dustRafId = null;
+  }
 }
 
 resize();
 window.addEventListener('resize', resize);
-drawDust();
+if (prefersReduced) {
+  drawDust();
+} else {
+  startDustLoop();
+}
 
-window.addEventListener('pageshow', () => {
-  applyLangToDom(getLang());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopDustLoop();
+  } else if (!prefersReduced) {
+    startDustLoop();
+  }
+});
+
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) applyLangToDom(getLang());
 });
 
 // Mobile navigation drawer
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-
 function setMobileMenu(open) {
   if (!mobileMenuBtn || !mobileNavDrawer) return;
   mobileMenuBtn.setAttribute('aria-expanded', String(open));
   mobileMenuBtn.classList.toggle('is-open', open);
+  updateMobileMenuAria(open, currentLang);
   mobileNavDrawer.hidden = !open;
   siteHeader?.classList.toggle('is-menu-open', open);
 }

@@ -1,5 +1,5 @@
-import { audioEngine } from '/audio-engine.js';
-import { getLang, mountLangLever, subscribeLang } from '/lang-lever.js';
+import { audioEngine } from '/audio-engine.js?v=neon1';
+import { getLang, mountLangLever, subscribeLang } from '/lang-lever.js?v=neon1';
 
 const ROOMS = [
   {
@@ -466,6 +466,7 @@ const COPY = {
     mechTitle: 'Mecánicas y herramientas',
     ctrlTitle: 'Controles clave',
     cmdPlaceholder: 'Buscar sala, temática o acción...',
+    cmdEmpty: 'Sin resultados. Prueba con otra sala o palabra clave.',
     resetKicker: 'Confirmar acción',
     resetTitle: '¿Reiniciar las 8 salas?',
     resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 8 salas 3D de Room Zero.',
@@ -491,6 +492,25 @@ const COPY = {
     cmdReset: 'Reiniciar progreso guardado',
     cmdResetSub: 'Borra partidas de las 8 salas',
     cmdResetTag: 'Sistema',
+    ariaSideRail: 'Salto rápido a salas',
+    titleBrand: 'Volver a la página de inicio',
+    titleBackHome: 'Volver a la página de presentación',
+    titleTo2d: 'Explorar la colección de Expedientes 2D',
+    ariaFilters: 'Filtrar salas',
+    titleCmdBtn: 'Buscador rápido (Ctrl+K o /)',
+    ariaCmdBtn: 'Buscador rápido de salas',
+    titleAudioBtn: 'Silenciar/activar atmósfera sonora (M)',
+    ariaAudioOn: 'Silenciar atmósfera sonora',
+    ariaAudioOff: 'Activar atmósfera sonora',
+    titleGlobalProgress: 'Progreso total del catálogo',
+    titleResetBtn: 'Reiniciar el progreso guardado de las 8 salas',
+    titleDiff: 'Nivel de dificultad',
+    ariaStepNav: 'Cambiar sala',
+    ariaPrevRoom: 'Sala anterior',
+    ariaNextRoom: 'Siguiente sala',
+    ariaSelectorDock: 'Seleccionar escape room',
+    ariaCloseDossier: 'Cerrar expediente',
+    ariaCmdDialog: 'Buscador rápido de salas',
   },
   en: {
     title: '3D Chambers — Room Zero Escape',
@@ -512,6 +532,7 @@ const COPY = {
     mechTitle: 'Mechanics & tools',
     ctrlTitle: 'Key controls',
     cmdPlaceholder: 'Search room, theme, or action...',
+    cmdEmpty: 'No matching rooms or actions. Try another keyword.',
     resetKicker: 'Confirm action',
     resetTitle: 'Reset all 8 rooms?',
     resetDesc: 'Saved games, timers, and unlocked hints for all 8 Room Zero 3D rooms will be cleared.',
@@ -537,6 +558,25 @@ const COPY = {
     cmdReset: 'Reset saved progress',
     cmdResetSub: 'Clears saves for all 8 rooms',
     cmdResetTag: 'System',
+    ariaSideRail: 'Quick jump to rooms',
+    titleBrand: 'Return to landing page',
+    titleBackHome: 'Return to overview page',
+    titleTo2d: 'Explore the 2D Cases collection',
+    ariaFilters: 'Filter rooms',
+    titleCmdBtn: 'Quick search (Ctrl+K or /)',
+    ariaCmdBtn: 'Quick room search',
+    titleAudioBtn: 'Mute/unmute ambient audio (M)',
+    ariaAudioOn: 'Mute ambient audio',
+    ariaAudioOff: 'Enable ambient audio',
+    titleGlobalProgress: 'Overall catalog progress',
+    titleResetBtn: 'Reset saved progress for all 8 rooms',
+    titleDiff: 'Difficulty level',
+    ariaStepNav: 'Switch room',
+    ariaPrevRoom: 'Previous room',
+    ariaNextRoom: 'Next room',
+    ariaSelectorDock: 'Select escape room',
+    ariaCloseDossier: 'Close dossier',
+    ariaCmdDialog: 'Quick room search',
   },
 };
 
@@ -588,6 +628,8 @@ let activeIdx = 0;
 let activeFilter = 'all';
 let frontBgIsA = true;
 let lastCover = '';
+let cachedAccentRgb = ROOMS[0].accentRgb;
+let cmdFocusIdx = -1;
 
 const stageBgA = document.getElementById('stageBgA');
 const stageBgB = document.getElementById('stageBgB');
@@ -600,6 +642,7 @@ const heroTitle = document.getElementById('heroTitle');
 const heroTagline = document.getElementById('heroTagline');
 const heroSynopsis = document.getElementById('heroSynopsis');
 const heroSpecs = document.getElementById('heroSpecs');
+const heroDiff = document.getElementById('heroDiff');
 const diffBars = document.getElementById('diffBars');
 const heroPlayBtn = document.getElementById('heroPlayBtn');
 const heroPlayLabel = document.getElementById('heroPlayLabel');
@@ -609,6 +652,7 @@ const nextRoomBtn = document.getElementById('nextRoomBtn');
 const stepReadout = document.getElementById('stepReadout');
 const cardsGrid = document.getElementById('cardsGrid');
 const emptyFilterMsg = document.getElementById('emptyFilterMsg');
+const globalProgress = document.getElementById('globalProgress');
 const progressRingFg = document.getElementById('progressRingFg');
 const progressCount = document.getElementById('progressCount');
 const cntAll = document.getElementById('cntAll');
@@ -640,20 +684,84 @@ const launchCurtain = document.getElementById('launchCurtain');
 const curtainKicker = document.getElementById('curtainKicker');
 const curtainTitle = document.getElementById('curtainTitle');
 
+/* === FOCUS TRAP HELPER === */
+const FOCUSABLE_SEL =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const modalReturnFocus = new WeakMap();
+let activeModalEl = null;
+
+function getFocusable(container) {
+  return Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter(
+    (el) => !el.hidden && el.offsetParent !== null
+  );
+}
+
+function openModalWithTrap(modal, initialFocusEl) {
+  if (!modalReturnFocus.has(modal)) {
+    modalReturnFocus.set(modal, document.activeElement);
+  }
+  modal.hidden = false;
+  activeModalEl = modal;
+  window.requestAnimationFrame(() => {
+    const target = initialFocusEl || getFocusable(modal)[0];
+    if (target && typeof target.focus === 'function') target.focus();
+  });
+}
+
+function closeModalWithTrap(modal, { restoreFocus = true } = {}) {
+  const prev = modalReturnFocus.get(modal);
+  modalReturnFocus.delete(modal);
+  modal.hidden = true;
+  if (activeModalEl === modal) activeModalEl = null;
+  if (restoreFocus && prev && typeof prev.focus === 'function' && document.contains(prev)) {
+    prev.focus();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || !activeModalEl || activeModalEl.hidden) return;
+  const focusables = getFocusable(activeModalEl);
+  if (focusables.length === 0) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === first || !activeModalEl.contains(document.activeElement)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (document.activeElement === last || !activeModalEl.contains(document.activeElement)) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
 function applyStaticCopy(lang) {
   currentLang = lang;
   const c = COPY[lang];
   document.documentElement.lang = lang;
   document.title = c.title;
 
+  if (sideRail) sideRail.setAttribute('aria-label', c.ariaSideRail);
+  const brandEl = document.querySelector('.brand');
+  if (brandEl) brandEl.setAttribute('title', c.titleBrand);
+
   const bt = document.querySelector('.brand-title');
   if (bt) bt.textContent = c.brandTitle;
   const bs = document.querySelector('.brand-sub');
   if (bs) bs.innerHTML = `<span class="live-dot"></span> ${c.brandSub}`;
 
-  const topLinks = document.querySelectorAll('.topbar a.ghost-btn');
-  if (topLinks[0]) topLinks[0].textContent = c.backHome;
-  if (topLinks[1]) topLinks[1].textContent = c.to2d;
+  const topLinks = document.querySelectorAll('.topbar-links a.ghost-btn');
+  if (topLinks[0]) {
+    topLinks[0].textContent = c.backHome;
+    topLinks[0].setAttribute('title', c.titleBackHome);
+  }
+  if (topLinks[1]) {
+    topLinks[1].textContent = c.to2d;
+    topLinks[1].setAttribute('title', c.titleTo2d);
+  }
+
+  const topCenter = document.querySelector('.topbar-center');
+  if (topCenter) topCenter.setAttribute('aria-label', c.ariaFilters);
 
   document.querySelectorAll('.nav-pill[data-filter]').forEach((pill, i) => {
     const cnt = pill.querySelector('.pill-count');
@@ -665,22 +773,45 @@ function applyStaticCopy(lang) {
 
   const cmdSpan = cmdBtn?.querySelector('.hide-sm');
   if (cmdSpan) cmdSpan.textContent = c.cmdBtn;
-  if (resetAllBtn) resetAllBtn.textContent = c.resetBtn;
+  if (cmdBtn) {
+    cmdBtn.setAttribute('title', c.titleCmdBtn);
+    cmdBtn.setAttribute('aria-label', c.ariaCmdBtn);
+  }
+  if (audioToggleBtn) {
+    audioToggleBtn.setAttribute('title', c.titleAudioBtn);
+  }
+  if (globalProgress) globalProgress.setAttribute('title', c.titleGlobalProgress);
+  if (resetAllBtn) {
+    resetAllBtn.textContent = c.resetBtn;
+    resetAllBtn.setAttribute('title', c.titleResetBtn);
+  }
+  if (heroDiff) heroDiff.setAttribute('title', c.titleDiff);
   const diffLbl = document.querySelector('.diff-label');
   if (diffLbl) diffLbl.textContent = c.diffLabel;
   const dosSpan = heroDossierBtn?.querySelector('span');
   if (dosSpan) dosSpan.textContent = c.dossierBtn;
+
+  const stepNav = document.querySelector('.hero-step-nav');
+  if (stepNav) stepNav.setAttribute('aria-label', c.ariaStepNav);
+  if (prevRoomBtn) prevRoomBtn.setAttribute('aria-label', c.ariaPrevRoom);
+  if (nextRoomBtn) nextRoomBtn.setAttribute('aria-label', c.ariaNextRoom);
+
+  const selectorDock = document.querySelector('.selector-dock');
+  if (selectorDock) selectorDock.setAttribute('aria-label', c.ariaSelectorDock);
+
   const dockLbl = document.getElementById('dockLabel');
   if (dockLbl) dockLbl.textContent = c.dockLabel;
   const dockKbd = document.querySelector('.dock-kbd');
   if (dockKbd) dockKbd.textContent = c.dockKbd;
   if (emptyFilterMsg) emptyFilterMsg.textContent = c.emptyFilter;
 
+  if (dossierCloseBtn) dossierCloseBtn.setAttribute('aria-label', c.ariaCloseDossier);
+  const cmdCard = document.querySelector('.cmd-card');
+  if (cmdCard) cmdCard.setAttribute('aria-label', c.ariaCmdDialog);
+
   const modalHeads = document.querySelectorAll('.modal-box h3');
   if (modalHeads[0]) modalHeads[0].textContent = c.mechTitle;
   if (modalHeads[1]) modalHeads[1].textContent = c.ctrlTitle;
-  const dosPlaySpan = dossierPlayBtn?.querySelector('span');
-  if (dosPlaySpan) dosPlaySpan.textContent = c.playNew;
   if (cmdInput) cmdInput.placeholder = c.cmdPlaceholder;
 
   const rk = resetModal?.querySelector('.hero-kicker');
@@ -692,6 +823,7 @@ function applyStaticCopy(lang) {
   if (resetCancelBtn) resetCancelBtn.textContent = c.resetCancel;
   if (resetConfirmBtn) resetConfirmBtn.textContent = c.resetConfirm;
 
+  syncAudioUi(audioEngine.enabled);
   updateGlobalProgress();
   renderSideRail();
   renderCards();
@@ -717,6 +849,7 @@ function updateGlobalProgress() {
 }
 
 function applyAccent(room) {
+  cachedAccentRgb = room.accentRgb;
   document.documentElement.style.setProperty('--accent', room.accent);
   document.documentElement.style.setProperty('--accent-rgb', room.accentRgb);
 }
@@ -750,6 +883,8 @@ function renderSideRail() {
 function renderCards() {
   cardsGrid.innerHTML = '';
   let matches = 0;
+  let firstVisibleIdx = -1;
+  let activeIsVisible = false;
 
   ROOMS.forEach((room, idx) => {
     const t = room.i18n[currentLang];
@@ -758,11 +893,16 @@ function renderCards() {
       activeFilter === 'all' ||
       (activeFilter === 'progress' && st.kind === 'progress') ||
       (activeFilter === 'done' && st.kind === 'done');
-    if (visible) matches += 1;
+    if (!visible) return;
+
+    matches += 1;
+    if (firstVisibleIdx === -1) firstVisibleIdx = idx;
+    if (idx === activeIdx) activeIsVisible = true;
 
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `room-card${idx === activeIdx ? ' is-active' : ''}${visible ? '' : ' is-dimmed'}`;
+    btn.dataset.roomIdx = String(idx);
+    btn.className = `room-card${idx === activeIdx ? ' is-active' : ''}`;
     btn.style.setProperty('--card-rgb', room.accentRgb);
     btn.setAttribute('aria-pressed', String(idx === activeIdx));
 
@@ -781,6 +921,7 @@ function renderCards() {
     `;
 
     btn.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
       const rect = btn.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width;
       const py = (e.clientY - rect.top) / rect.height;
@@ -795,8 +936,12 @@ function renderCards() {
       btn.style.transform = '';
     });
 
-    btn.addEventListener('mouseenter', () => {
-      if (activeIdx !== idx) selectRoom(idx);
+    btn.addEventListener('pointercancel', () => {
+      btn.style.transform = '';
+    });
+
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && activeIdx !== idx) selectRoom(idx);
     });
 
     btn.addEventListener('click', () => {
@@ -807,7 +952,12 @@ function renderCards() {
     cardsGrid.appendChild(btn);
   });
 
+  cardsGrid.hidden = matches === 0;
   emptyFilterMsg.hidden = matches > 0;
+
+  if (matches > 0 && !activeIsVisible && firstVisibleIdx !== -1) {
+    selectRoom(firstVisibleIdx, false);
+  }
 }
 
 function selectRoom(idx, animate = true) {
@@ -844,12 +994,13 @@ function selectRoom(idx, animate = true) {
   if (animate) {
     heroContent.style.animation = 'none';
     void heroContent.offsetWidth;
-    heroContent.style.animation = 'fadeSlide 360ms cubic-bezier(0.22, 1, 0.36, 1)';
+    heroContent.style.animation = '';
   }
 
-  cardsGrid.querySelectorAll('.room-card').forEach((el, i) => {
-    el.classList.toggle('is-active', i === activeIdx);
-    el.setAttribute('aria-pressed', String(i === activeIdx));
+  cardsGrid.querySelectorAll('.room-card').forEach((el) => {
+    const isAct = Number(el.dataset.roomIdx) === activeIdx;
+    el.classList.toggle('is-active', isAct);
+    el.setAttribute('aria-pressed', String(isAct));
   });
   sideRail.querySelectorAll('.rail-dot').forEach((el, i) => {
     el.classList.toggle('is-active', i === activeIdx);
@@ -859,6 +1010,7 @@ function selectRoom(idx, animate = true) {
 function openDossier(room, playSound = true) {
   if (playSound) audioEngine.playOpen();
   const t = room.i18n[currentLang];
+  const c = COPY[currentLang];
   const st = readRoomStatus(room);
   dossierImg.style.backgroundImage = `url('${room.cover}')`;
   dossierKicker.textContent = t.kicker;
@@ -867,26 +1019,53 @@ function openDossier(room, playSound = true) {
   dossierStatus.textContent = st.label;
   dossierStatus.className = `status-pill${st.kind === 'done' ? ' is-done' : st.kind === 'progress' ? ' is-progress' : ''}`;
   dossierMechanics.innerHTML = t.mechanics.map((m) => `<li>${m}</li>`).join('');
-  dossierControls.innerHTML = t.controls.map((c) => `<li>${c}</li>`).join('');
+  dossierControls.innerHTML = t.controls.map((ctrl) => `<li>${ctrl}</li>`).join('');
   dossierStats.textContent = st.detail;
   dossierPlayBtn.href = room.href;
-  dossierModal.hidden = false;
+  const dosPlaySpan = dossierPlayBtn.querySelector('span');
+  if (dosPlaySpan) {
+    dosPlaySpan.textContent = st.kind === 'progress' ? c.playCont : st.kind === 'done' ? c.playDone : c.playNew;
+  }
+  if (dossierModal.hidden) {
+    openModalWithTrap(dossierModal, dossierCloseBtn);
+  }
 }
 
 function closeDossier() {
-  dossierModal.hidden = true;
+  closeModalWithTrap(dossierModal);
 }
 
 function openCmd() {
   audioEngine.playOpen();
   cmdInput.value = '';
   renderCmdList('');
-  cmdModal.hidden = false;
-  window.setTimeout(() => cmdInput.focus(), 20);
+  openModalWithTrap(cmdModal, cmdInput);
 }
 
-function closeCmd() {
-  cmdModal.hidden = true;
+function closeCmd(opts) {
+  closeModalWithTrap(cmdModal, opts);
+}
+
+function openResetModal() {
+  openModalWithTrap(resetModal, resetCancelBtn);
+}
+
+function closeResetModal() {
+  closeModalWithTrap(resetModal);
+}
+
+function updateCmdFocus(nextIdx) {
+  const items = Array.from(cmdList.querySelectorAll('.cmd-item'));
+  if (items.length === 0) {
+    cmdFocusIdx = -1;
+    return;
+  }
+  cmdFocusIdx = ((nextIdx % items.length) + items.length) % items.length;
+  items.forEach((el, i) => {
+    const on = i === cmdFocusIdx;
+    el.classList.toggle('is-focused', on);
+    if (on) el.scrollIntoView({ block: 'nearest' });
+  });
 }
 
 function renderCmdList(query) {
@@ -899,9 +1078,29 @@ function renderCmdList(query) {
     return !q || `${t.title} ${t.subtitle} ${r.keywords}`.toLowerCase().includes(q);
   });
 
+  const actions = [
+    { label: c.cmdHome, sub: c.cmdHomeSub, tag: c.cmdHomeTag, run: () => { window.location.href = '/'; } },
+    { label: c.cmdDossier, sub: ROOMS[activeIdx].i18n[currentLang].title, tag: c.cmdDossierTag, run: () => openDossier(ROOMS[activeIdx]), opensModal: true },
+    { label: audioEngine.enabled ? c.cmdAudioOff : c.cmdAudioOn, sub: c.cmdAudioSub, tag: c.cmdAudioTag, run: toggleAudio },
+    { label: c.cmdReset, sub: c.cmdResetSub, tag: c.cmdResetTag, run: () => openResetModal(), opensModal: true },
+  ].filter((a) => !q || `${a.label} ${a.sub}`.toLowerCase().includes(q));
+
+  if (roomMatches.length === 0 && actions.length === 0) {
+    cmdFocusIdx = -1;
+    const emptyEl = document.createElement('div');
+    emptyEl.className = 'cmd-empty';
+    emptyEl.textContent = c.cmdEmpty;
+    cmdList.appendChild(emptyEl);
+    return;
+  }
+
+  let itemIndex = 0;
+
   for (const room of roomMatches) {
     const t = room.i18n[currentLang];
     const st = readRoomStatus(room);
+    const thisIdx = itemIndex;
+    itemIndex += 1;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cmd-item';
@@ -912,21 +1111,19 @@ function renderCmdList(query) {
       </div>
       <span class="cmd-tag">${st.label}</span>
     `;
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') updateCmdFocus(thisIdx);
+    });
     btn.addEventListener('click', () => {
-      closeCmd();
+      closeCmd({ restoreFocus: false });
       launchRoom(room);
     });
     cmdList.appendChild(btn);
   }
 
-  const actions = [
-    { label: c.cmdHome, sub: c.cmdHomeSub, tag: c.cmdHomeTag, run: () => { window.location.href = '/'; } },
-    { label: c.cmdDossier, sub: ROOMS[activeIdx].i18n[currentLang].title, tag: c.cmdDossierTag, run: () => openDossier(ROOMS[activeIdx]) },
-    { label: audioEngine.enabled ? c.cmdAudioOff : c.cmdAudioOn, sub: c.cmdAudioSub, tag: c.cmdAudioTag, run: toggleAudio },
-    { label: c.cmdReset, sub: c.cmdResetSub, tag: c.cmdResetTag, run: () => { resetModal.hidden = false; } },
-  ].filter((a) => !q || `${a.label} ${a.sub}`.toLowerCase().includes(q));
-
   for (const act of actions) {
+    const thisIdx = itemIndex;
+    itemIndex += 1;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cmd-item';
@@ -937,16 +1134,23 @@ function renderCmdList(query) {
       </div>
       <span class="cmd-tag">${act.tag}</span>
     `;
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') updateCmdFocus(thisIdx);
+    });
     btn.addEventListener('click', () => {
-      closeCmd();
+      closeCmd({ restoreFocus: !act.opensModal });
       act.run();
     });
     cmdList.appendChild(btn);
   }
+
+  updateCmdFocus(0);
 }
 
 function syncAudioUi(on) {
+  const c = COPY[currentLang];
   audioToggleBtn.setAttribute('aria-pressed', String(on));
+  audioToggleBtn.setAttribute('aria-label', on ? c.ariaAudioOn : c.ariaAudioOff);
   audioToggleBtn.classList.toggle('is-active', on);
   audioIconOff.hidden = on;
   audioIconOn.hidden = !on;
@@ -974,10 +1178,12 @@ function launchRoom(room) {
 }
 
 heroPlayBtn.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
   e.preventDefault();
   launchRoom(ROOMS[activeIdx]);
 });
 dossierPlayBtn.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
   e.preventDefault();
   launchRoom(ROOMS[activeIdx]);
 });
@@ -990,13 +1196,28 @@ audioToggleBtn.addEventListener('click', toggleAudio);
 cmdBtn.addEventListener('click', openCmd);
 cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmd(); });
 cmdInput.addEventListener('input', () => renderCmdList(cmdInput.value));
+cmdInput.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    updateCmdFocus(cmdFocusIdx + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    updateCmdFocus(cmdFocusIdx - 1);
+  } else if (e.key === 'Enter') {
+    const items = cmdList.querySelectorAll('.cmd-item');
+    if (cmdFocusIdx >= 0 && items[cmdFocusIdx]) {
+      e.preventDefault();
+      items[cmdFocusIdx].click();
+    }
+  }
+});
 
 resetAllBtn.addEventListener('click', () => {
   audioEngine.playOpen();
-  resetModal.hidden = false;
+  openResetModal();
 });
-resetCancelBtn.addEventListener('click', () => { audioEngine.playClose(); resetModal.hidden = true; });
-resetModal.addEventListener('click', (e) => { if (e.target === resetModal) { audioEngine.playClose(); resetModal.hidden = true; } });
+resetCancelBtn.addEventListener('click', () => { audioEngine.playClose(); closeResetModal(); });
+resetModal.addEventListener('click', (e) => { if (e.target === resetModal) { audioEngine.playClose(); closeResetModal(); } });
 resetConfirmBtn.addEventListener('click', () => {
   for (const r of ROOMS) {
     try {
@@ -1005,7 +1226,7 @@ resetConfirmBtn.addEventListener('click', () => {
     } catch { /* ignore */ }
   }
   audioEngine.playClose();
-  resetModal.hidden = true;
+  closeResetModal();
   updateGlobalProgress();
   renderCards();
   selectRoom(activeIdx, false);
@@ -1017,7 +1238,7 @@ document.querySelectorAll('.nav-pill[data-filter]').forEach((pill) => {
     document.querySelectorAll('.nav-pill[data-filter]').forEach((p) => {
       const on = p === pill;
       p.classList.toggle('is-active', on);
-      p.setAttribute('aria-selected', String(on));
+      p.setAttribute('aria-pressed', String(on));
     });
     audioEngine.playClose();
     renderCards();
@@ -1035,12 +1256,18 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!cmdModal.hidden) closeCmd();
     else if (!dossierModal.hidden) closeDossier();
-    else if (!resetModal.hidden) resetModal.hidden = true;
+    else if (!resetModal.hidden) closeResetModal();
     return;
   }
 
-  const typing = document.activeElement?.tagName === 'INPUT';
+  const activeEl = document.activeElement;
+  const typing =
+    activeEl?.tagName === 'INPUT' ||
+    activeEl?.tagName === 'TEXTAREA' ||
+    activeEl?.tagName === 'SELECT' ||
+    Boolean(activeEl?.isContentEditable);
   if (typing || !cmdModal.hidden || !dossierModal.hidden || !resetModal.hidden) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
 
   if (e.key === '/') {
     e.preventDefault();
@@ -1068,14 +1295,18 @@ for (const r of ROOMS) {
   img.src = r.cover;
 }
 
-window.addEventListener('pageshow', () => {
-  launchCurtain.classList.remove('is-visible');
-  applyStaticCopy(getLang());
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) {
+    launchCurtain.classList.remove('is-visible');
+    applyStaticCopy(getLang());
+  }
 });
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.getElementById('dustCanvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
+let dustRafId = 0;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -1091,8 +1322,12 @@ function resizeCanvas() {
 }
 
 function tickDust() {
+  if (document.hidden || prefersReducedMotion.matches) {
+    dustRafId = 0;
+    return;
+  }
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '224,173,72';
+  const rgb = cachedAccentRgb || '224, 173, 72';
   for (const p of particles) {
     p.x += p.vx;
     p.y += p.vy;
@@ -1104,12 +1339,38 @@ function tickDust() {
     ctx.fillStyle = `rgba(${rgb}, ${p.a})`;
     ctx.fill();
   }
-  window.requestAnimationFrame(tickDust);
+  dustRafId = window.requestAnimationFrame(tickDust);
 }
+
+function startDust() {
+  if (prefersReducedMotion.matches || document.hidden || dustRafId) return;
+  dustRafId = window.requestAnimationFrame(tickDust);
+}
+
+function stopDust() {
+  if (dustRafId) {
+    window.cancelAnimationFrame(dustRafId);
+    dustRafId = 0;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopDust();
+  else startDust();
+});
+
+prefersReducedMotion.addEventListener?.('change', () => {
+  if (prefersReducedMotion.matches) {
+    stopDust();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  } else {
+    startDust();
+  }
+});
 
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
-tickDust();
+startDust();
 
 stageBgA.style.backgroundImage = `url('${ROOMS[0].cover}')`;
 lastCover = ROOMS[0].cover;

@@ -32,6 +32,7 @@ class CameraOcultaAudio {
     this.initialized = false;
     this.currentRoomId = 'anubis';
     this.eerieTimer = null;
+    this.suspendTimer = null;
     this.listeners = new Set();
     this.unlockBound = null;
   }
@@ -267,6 +268,10 @@ class CameraOcultaAudio {
   }
 
   ensureActive(roomId) {
+    if (this.suspendTimer) {
+      window.clearTimeout(this.suspendTimer);
+      this.suspendTimer = null;
+    }
     if (!this.enabled) return false;
     if (roomId) this.currentRoomId = roomId;
     if (!this.init()) return false;
@@ -299,8 +304,18 @@ class CameraOcultaAudio {
     this.savePref(false);
     this.stopEerieLoop();
     this.unbindUnlock();
+    if (this.suspendTimer) {
+      window.clearTimeout(this.suspendTimer);
+      this.suspendTimer = null;
+    }
     if (this.ctx && this.master) {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.18);
+      this.suspendTimer = window.setTimeout(() => {
+        this.suspendTimer = null;
+        if (!this.enabled && this.ctx && this.ctx.state === 'running') {
+          this.ctx.suspend().catch(() => {});
+        }
+      }, 350);
     }
     this.emit();
     return false;
@@ -315,7 +330,7 @@ class CameraOcultaAudio {
       }
       // Allow explicit mute clicks / M key on the very first interaction without fighting toggle()
       if (e?.target?.closest?.('#audioToggleBtn')) return;
-      if (e?.type === 'keydown' && e.key?.toLowerCase() === 'm') return;
+      if (e?.type === 'keydown' && !e.metaKey && !e.ctrlKey && !e.altKey && e.key?.toLowerCase() === 'm') return;
       this.ensureActive(this.currentRoomId);
       if (this.ctx && this.ctx.state === 'running') {
         this.unbindUnlock();
@@ -353,7 +368,7 @@ class CameraOcultaAudio {
   }
 
   noiseBurst({ buffer = 'pink', freq = 600, endFreq, type = 'bandpass', q = 1.6, duration = 0.2, attack = 0.008, volume = 0.1, reverb = true, delay = 0 }) {
-    if (!this.ctx || !this.enabled || !this.dry) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running' || !this.dry) return;
     const buf = buffer === 'white' ? this.whiteBuf : buffer === 'brown' ? this.brownBuf : this.pinkBuf;
     if (!buf) return;
     const start = this.ctx.currentTime + delay;
@@ -379,7 +394,7 @@ class CameraOcultaAudio {
   }
 
   thump(freq, endFreq, duration, volume, delay = 0) {
-    if (!this.ctx || !this.enabled || !this.dry) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running' || !this.dry) return;
     const start = this.ctx.currentTime + delay;
     const osc = this.ctx.createOscillator();
     osc.type = 'sine';
@@ -398,7 +413,7 @@ class CameraOcultaAudio {
 
   // Distinct physical tactile foley per room when switching/selecting
   playRoomSelect(roomId) {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
     this.setRoom(roomId);
     if (roomId === 'anubis') {
       // Heavy sandstone block slide + deep chamber thud
@@ -437,20 +452,20 @@ class CameraOcultaAudio {
 
   // Heavy archival leather/parchment slide for opening dossiers or command palette
   playOpen() {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
     this.noiseBurst({ buffer: 'pink', freq: 860, endFreq: 1650, q: 1.3, duration: 0.12, attack: 0.016, volume: 0.075 });
     this.thump(120, 62, 0.09, 0.055, 0);
   }
 
   // Soft muted latch release for closing modals
   playClose() {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
     this.noiseBurst({ buffer: 'pink', freq: 1100, endFreq: 520, q: 1.4, duration: 0.08, attack: 0.008, volume: 0.05 });
   }
 
   // Ominous vault lock disengage + sub-bass boom when entering a room
   playLaunch() {
-    if (!this.enabled || !this.ctx) return;
+    if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
     this.noiseBurst({ buffer: 'white', freq: 1850, endFreq: 680, q: 2.5, duration: 0.06, attack: 0.004, volume: 0.12 });
     this.noiseBurst({ buffer: 'brown', freq: 210, endFreq: 68, type: 'lowpass', duration: 0.85, attack: 0.04, volume: 0.22, delay: 0.03 });
     this.thump(68, 26, 0.9, 0.24, 0.03);
@@ -477,8 +492,18 @@ if (typeof window !== 'undefined') {
       audioEngine.enabled = false;
       audioEngine.stopEerieLoop();
       audioEngine.unbindUnlock();
+      if (audioEngine.suspendTimer) {
+        window.clearTimeout(audioEngine.suspendTimer);
+        audioEngine.suspendTimer = null;
+      }
       if (audioEngine.ctx && audioEngine.master) {
         audioEngine.master.gain.setTargetAtTime(0, audioEngine.ctx.currentTime, 0.12);
+        audioEngine.suspendTimer = window.setTimeout(() => {
+          audioEngine.suspendTimer = null;
+          if (!audioEngine.enabled && audioEngine.ctx && audioEngine.ctx.state === 'running') {
+            audioEngine.ctx.suspend().catch(() => {});
+          }
+        }, 350);
       }
       audioEngine.emit();
     }

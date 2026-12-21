@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Room Zero Escape — Colección premium de 8 escape rooms psicológicos en 3D. Anubis, Sanatorio, Órbita Muerta, Último Refugio, Nitrato de Plata 89, Presión Cero, Protocolo Kintsugi y Réquiem de Cristal."
@@ -30,7 +30,7 @@
       rel="stylesheet"
     />
     <title>Cámaras 3D — Room Zero Escape</title>
-    <link rel="stylesheet" href="./styles.css?v=rooms8" />
+    <link rel="stylesheet" href="./styles.css?v=neon1" />
   </head>
   <body>
     <!-- Dual-layer optical crossfade backdrops -->
@@ -73,14 +73,14 @@
           </div>
         </div>
 
-        <div class="topbar-center" role="tablist" aria-label="Filtrar salas">
-          <button type="button" class="nav-pill is-active" data-filter="all" role="tab" aria-selected="true">Todas <span class="pill-count" id="cntAll">8</span></button>
-          <button type="button" class="nav-pill" data-filter="progress" role="tab" aria-selected="false">En curso <span class="pill-count" id="cntProg">0</span></button>
-          <button type="button" class="nav-pill" data-filter="done" role="tab" aria-selected="false">Completadas <span class="pill-count" id="cntDone">0</span></button>
+        <div class="topbar-center" role="group" aria-label="Filtrar salas">
+          <button type="button" class="nav-pill is-active" data-filter="all" aria-pressed="true">Todas <span class="pill-count" id="cntAll">8</span></button>
+          <button type="button" class="nav-pill" data-filter="progress" aria-pressed="false">En curso <span class="pill-count" id="cntProg">0</span></button>
+          <button type="button" class="nav-pill" data-filter="done" aria-pressed="false">Completadas <span class="pill-count" id="cntDone">0</span></button>
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="ghost-btn cmd-trigger" id="cmdBtn" title="Buscador rápido (Ctrl+K o /)">
+          <button type="button" class="ghost-btn cmd-trigger" id="cmdBtn" title="Buscador rápido (Ctrl+K o /)" aria-label="Buscador rápido de salas">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.6-3.6" />
@@ -89,7 +89,7 @@
             <kbd class="kbd-mini">⌘K</kbd>
           </button>
 
-          <button type="button" class="ghost-btn icon-only is-active" id="audioToggleBtn" aria-pressed="true" title="Silenciar/activar atmósfera sonora (M)">
+          <button type="button" class="ghost-btn icon-only is-active" id="audioToggleBtn" aria-pressed="true" aria-label="Silenciar atmósfera sonora" title="Silenciar/activar atmósfera sonora (M)">
             <svg id="audioIconOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true">
               <path d="M11 5 6 9H2v6h4l5 4V5Z" />
               <path d="m22 9-6 6M16 9l6 6" />
@@ -256,6 +256,6 @@
       </div>
     </div>
 
-    <script type="module" src="./app.js?v=rooms8"></script>
+    <script type="module" src="./app.js?v=neon1"></script>
   </body>
 </html>
