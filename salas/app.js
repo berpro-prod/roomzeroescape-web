@@ -227,13 +227,229 @@ const ROOMS = [
       },
     },
   },
+  {
+    id: 'nitrato',
+    num: '05',
+    accent: '#c8376b',
+    accentRgb: '200, 55, 107',
+    cover: '/covers/nitrato.jpg',
+    href: '/games/nitrato/',
+    storageKey: 'nitrato-plata-89:v1',
+    difficulty: 5,
+    droneHz: 43.65,
+    keywords: 'berlin 1989 stasi nitrato silver foto photo cmy cian magenta ambar amber celuloide microfilm muro wall espia spy lina werner',
+    i18n: {
+      es: {
+        title: 'Nitrato de Plata: El Revelado Final',
+        subtitle: 'Berlín Oriental, 1989 · 3 salas',
+        kicker: 'SALA 05 · THRILLER DE ESPIONAJE · 3 CÁMARAS',
+        tagline: 'Cada fotograma que revelas incrimina a la única persona que amas.',
+        synopsis:
+          'Despierta en la bóveda de microfilms de la Stasi mientras cae el Muro. Usa filtros ópticos Cian, Magenta y Ámbar sobre tiras de 35 mm, reconstruye el collage de 1974 y elige entre quemar el carrete o emitirlo.',
+        specs: ['60 min+', '3 salas · 9 puzles', 'Filtros CMY 35 mm', '2 finales morales'],
+        mechanics: [
+          'Sala de Proyección: ampliadora anamórfica, secuencia de contacto y plano dual CMY.',
+          'Archivo de Microfilms: mosaico superpuesto, asimetría del café y rejilla perforada.',
+          'Guillotina e Incineradora: collage panorámico y báscula de bobinas.',
+          'Relé final con giro de 1974 y dos finales jugables (Horno / Antena).',
+        ],
+        controls: [
+          'Ratón: explorar estaciones, proyectores, mesas de luz y relés.',
+          '1–4 / C / M / A: alternar filtro óptico (Blanco, Cian, Magenta, Ámbar).',
+          'ES / EN: cambiar idioma y narración en vivo.',
+        ],
+      },
+      en: {
+        title: 'Silver Nitrate: The Final Exposure',
+        subtitle: 'East Berlin, 1989 · 3 rooms',
+        kicker: 'ROOM 05 · ESPIONAGE THRILLER · 3 CHAMBERS',
+        tagline: 'Every frame you develop incriminates the only person you love.',
+        synopsis:
+          'Wake inside a secret Stasi microfilm vault as the Wall falls. Shift Cyan, Magenta, and Amber optical filters over 35 mm strips, rebuild the 1974 collage, and choose to burn the reel or broadcast it.',
+        specs: ['60 min+', '3 rooms · 9 puzzles', '35 mm CMY Filters', '2 moral endings'],
+        mechanics: [
+          'Projection Room: anamorphic enlarger, contact strip, and dual-filter lock.',
+          'Microfilm Archive: city overlay mosaic, café asymmetry, and stamp stencil.',
+          'Guillotine & Incinerator: panoramic collage and canister counterweight scale.',
+          'Final relay unveiling the 1974 twist with two endings (Burn / Broadcast).',
+        ],
+        controls: [
+          'Mouse: inspect stations, enlarger, light table, and relays.',
+          '1–4 / C / M / A: switch optical filter (Neutral, Cyan, Magenta, Amber).',
+          'ES / EN: toggle language and narration live.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'presion',
+    num: '06',
+    accent: '#00f5d4',
+    accentRgb: '0, 245, 212',
+    cover: '/covers/presion.jpg',
+    href: '/games/presion/',
+    storageKey: 'presion-cero:v1',
+    difficulty: 5,
+    droneHz: 36.71,
+    keywords: 'fosa marianas trench submarino abyssal sonar acheron agua water presion pressure bio bioluminiscencia tomas reyes laser lastre',
+    i18n: {
+      es: {
+        title: 'Presión Cero: El Canto de la Fosa',
+        subtitle: 'Fosa de las Marianas · 3 salas',
+        kicker: 'SALA 06 · HORROR ABISAL · 3 CÁMARAS',
+        tagline: 'A 11 kilómetros bajo el mar, cada pulso devuelve una respiración humana.',
+        synopsis:
+          'Desciende a la estación minera Acheron a −11.000 m. Emite pulsos de sónar acústico (LOW/MID/HIGH), refracta haces láser en tanques de lastre y descubre qué es en realidad el tinnitus que te persigue.',
+        specs: ['60 min+', '3 salas · 9 puzles', 'Sónar acústico 3D', '2 finales morales'],
+        mechanics: [
+          'Observación: armónicos de casco, escotilla de doble cristal y 7.ª silueta bajo sónar.',
+          'Lastre y Presión: refracción láser en agua, eco invertido y firmas de traje.',
+          'Núcleo Abisal: sinfonía bioluminiscente y anillos de caja negra.',
+          'Palancas gemelas finales: Ascenso (borrado) o Presión Cero.',
+        ],
+        controls: [
+          'Espacio / Q: emitir pulso de sónar acústico.',
+          '1 / 2 / 3: cambiar frecuencia (LOW / MID / HIGH).',
+          'Ratón: válvulas, lastre, retículas y consola abisal.',
+        ],
+      },
+      en: {
+        title: 'Zero Pressure: The Hadal Dirge',
+        subtitle: 'Mariana Trench · 3 rooms',
+        kicker: 'ROOM 06 · ABYSSAL HORROR · 3 CHAMBERS',
+        tagline: 'Eleven kilometers down, every sonar echo breathes back like a human lung.',
+        synopsis:
+          'Descend into mining station Acheron at −11,000 m. Fire acoustic sonar pulses (LOW/MID/HIGH), refract lasers through ballast water, and uncover the truth behind your relentless tinnitus.',
+        specs: ['60 min+', '3 rooms · 9 puzzles', '3D Acoustic Sonar', '2 moral endings'],
+        mechanics: [
+          'Observation: hull harmonics, double-glass parallax, and sonar 7th silhouette.',
+          'Ballast & Pressure: water laser refraction, inverted echo, and suit signatures.',
+          'Abyssal Core: bioluminescent symphony and black-box memory rings.',
+          'Twin floodgate levers: Ascent (memory wipe) or Zero Pressure.',
+        ],
+        controls: [
+          'Space / Q: emit acoustic sonar pulse.',
+          '1 / 2 / 3: switch harmonic frequency (LOW / MID / HIGH).',
+          'Mouse: valves, ballast tanks, reticles, and core console.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'kintsugi',
+    num: '07',
+    accent: '#f2b938',
+    accentRgb: '242, 185, 56',
+    cover: '/covers/kintsugi.jpg',
+    href: '/games/kintsugi/',
+    storageKey: 'protocolo-kintsugi:v1',
+    difficulty: 5,
+    droneHz: 55,
+    keywords: 'kioto kyoto japon japan kintsugi oro gold sinto shinto zen espejo mirror sombra shadow wireframe aoi kenji shoji cerezo sakura',
+    i18n: {
+      es: {
+        title: 'Protocolo Kintsugi: Sombras de Kioto',
+        subtitle: 'Kioto, 2145 · 3 salas',
+        kicker: 'SALA 07 · CIBER-ESPIRITUALISMO · 3 CÁMARAS',
+        tagline: 'Cada cicatriz que reparas en oro revela que quien sobra en esta familia no es él.',
+        synopsis:
+          'Entra en el santuario digital de tu abuelo Kenji antes de que el Estado lo recicle. Gira el farol para fusionar sombras rotas, alterna entre luz de vela y malla wireframe, y enfrenta a tu «yo» real.',
+        specs: ['60 min+', '3 salas · 9 puzles', 'Sombras & Wireframe', '2 finales morales'],
+        mechanics: [
+          'Jardín Seco: rastrillado anamórfico, grullas proyectadas y paneles shoji invertidos.',
+          'Casa de Té: vapor térmico sobre espejo de obsidiana y rollos sintéticos.',
+          'Altar del Oro Líquido: vasija kintsugi y sello en espacio negativo de sakura.',
+          'Consola final: Iteración #04 — Entregar la clave o Sellar en Oro.',
+        ],
+        controls: [
+          'W / L: alternar Luz de Vela / Malla Wireframe.',
+          'Ratón: girar farol, mover piedras, calentar cuencos y unir cerámica.',
+          'ES / EN: cambiar idioma y narración en vivo.',
+        ],
+      },
+      en: {
+        title: 'Kintsugi Protocol: Shadows of Kyoto',
+        subtitle: 'Kyoto, 2145 · 3 rooms',
+        kicker: 'ROOM 07 · CYBER-SPIRITUALISM · 3 CHAMBERS',
+        tagline: 'Every scar you mend in gold proves the intruder in this family is not him.',
+        synopsis:
+          'Step inside your grandfather Kenji’s digital shrine before the State recycles it. Rotate the floor lantern to fuse broken shadows, toggle candle light against server wireframe, and confront your real self.',
+        specs: ['60 min+', '3 rooms · 9 puzzles', 'Shadows & Wireframe', '2 moral endings'],
+        mechanics: [
+          'Dry Garden: anamorphic raking, projected crane, and mirrored shoji panels.',
+          'Tea House: heated bowls in an obsidian mirror and synthetic injected scrolls.',
+          'Altar of Liquid Gold: kintsugi vessel and sakura negative-space seal.',
+          'Final console: Iteration #04 — Surrender the Key or Seal in Gold.',
+        ],
+        controls: [
+          'W / L: toggle Candlelight / Wireframe mesh.',
+          'Mouse: rotate lantern, align stones, steam bowls, and mend ceramic.',
+          'ES / EN: toggle language and narration live.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'requiem',
+    num: '08',
+    accent: '#5c8fa8',
+    accentRgb: '92, 143, 168',
+    cover: '/covers/requiem.jpg',
+    href: '/games/requiem/',
+    storageKey: 'requiem-cristal:v1',
+    difficulty: 5,
+    droneHz: 49,
+    keywords: 'catedral cathedral presa dam agua water organo organ roseton rose glass valemont henrik cristal vapor steam gótico gothic',
+    i18n: {
+      es: {
+        title: 'Réquiem de Cristal: La Catedral Inundada',
+        subtitle: 'Presa Valemont, 1920 · 3 salas',
+        kicker: 'SALA 08 · MISTERIO BRUTALISTA · 3 CÁMARAS',
+        tagline: 'Diseñaste la presa que sepultó una ciudad. Ahora el rosetón exige su juicio.',
+        synopsis:
+          'Explora una catedral gótica atrapada dentro de una colosal presa de hormigón. Sube o baja el agua dinámica, refracta haces de vitral sobre el altar y toca el órgano de vapor para elegir si exponer tu crimen.',
+        specs: ['60 min+', '3 salas · 9 puzles', 'Agua viva & Órgano', '2 finales morales'],
+        mechanics: [
+          'Baptisterio: columnas de nivel, desvío de tuberías y esclusa de marea baja.',
+          'Nave Cáustica: refracción del rosetón, coro de sombras y vitrales gemelos.',
+          'Gran Órgano: mangueras de vapor y acordes hidráulicos reales.',
+          'Compuerta de Valemont: Drenar y Emerger o Sobrecargar la Presa.',
+        ],
+        controls: [
+          'Ratón: regular válvulas, agua (LOW/MID/HIGH), prismas y teclas del órgano.',
+          'Compuerta del rosetón: alternar seco / refractado.',
+          'ES / EN: cambiar idioma y narración en vivo.',
+        ],
+      },
+      en: {
+        title: 'Glass Requiem: The Sunken Cathedral',
+        subtitle: 'Valemont Dam, 1920 · 3 rooms',
+        kicker: 'ROOM 08 · BRUTALIST MYSTERY · 3 CHAMBERS',
+        tagline: 'You designed the dam that drowned a city. Now the rose window demands its trial.',
+        synopsis:
+          'Explore a gothic cathedral entombed inside a massive concrete dam. Raise or drain live water, refract stained-glass sunlight onto the altar, and play the steam organ to decide whether to expose your crime.',
+        specs: ['60 min+', '3 rooms · 9 puzzles', 'Live Water & Organ', '2 moral endings'],
+        mechanics: [
+          'Baptistery: level columns, diversion pipes, and low-tide bronze sluice.',
+          'Caustic Nave: refracted rose beam, choir silhouettes, and twin windows.',
+          'Grand Organ: steam hose coupling and live hydraulic pipe chords.',
+          'Valemont Gate: Drain and Surface or Overload the Dam.',
+        ],
+        controls: [
+          'Mouse: operate valves, water level (LOW/MID/HIGH), prisms, and organ stops.',
+          'Rose gate: toggle dry / refracted sunlight.',
+          'ES / EN: toggle language and narration live.',
+        ],
+      },
+    },
+  },
 ];
 
 const COPY = {
   es: {
     title: 'Cámaras 3D — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '4 salas 3D online · ES / EN',
+    brandSub: '8 salas 3D online · ES / EN',
     backHome: '‹ Inicio',
     to2d: 'Expedientes 2D →',
     filters: ['Todas', 'En curso', 'Completadas'],
@@ -245,14 +461,14 @@ const COPY = {
     playDone: 'Volver a jugar',
     dossierBtn: 'Expediente',
     dockLabel: 'Selecciona tu experiencia',
-    dockKbd: '← / → explorar · 1–4 saltar · Enter entrar · ⌘K buscar · M audio',
-    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 4 experiencias.',
+    dockKbd: '← / → explorar · 1–8 saltar · Enter entrar · ⌘K buscar · M audio',
+    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 8 experiencias.',
     mechTitle: 'Mecánicas y herramientas',
     ctrlTitle: 'Controles clave',
     cmdPlaceholder: 'Buscar sala, temática o acción...',
     resetKicker: 'Confirmar acción',
-    resetTitle: '¿Reiniciar las 4 salas?',
-    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de Anubis, Sanatorio, Órbita Muerta y Último Refugio.',
+    resetTitle: '¿Reiniciar las 8 salas?',
+    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 8 salas 3D de Room Zero.',
     resetCancel: 'Cancelar',
     resetConfirm: 'Borrar progreso',
     openingRoom: (n) => `Abriendo Sala ${n}`,
@@ -273,13 +489,13 @@ const COPY = {
     cmdAudioSub: 'Atajo: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reiniciar progreso guardado',
-    cmdResetSub: 'Borra partidas de las 4 salas',
+    cmdResetSub: 'Borra partidas de las 8 salas',
     cmdResetTag: 'Sistema',
   },
   en: {
     title: '3D Chambers — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '4 3D rooms online · ES / EN',
+    brandSub: '8 3D rooms online · ES / EN',
     backHome: '‹ Home',
     to2d: '2D Cases →',
     filters: ['All', 'In progress', 'Completed'],
@@ -291,14 +507,14 @@ const COPY = {
     playDone: 'Play again',
     dossierBtn: 'Dossier',
     dockLabel: 'Choose your experience',
-    dockKbd: '← / → browse · 1–4 jump · Enter launch · ⌘K search · M audio',
-    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 4 experiences.',
+    dockKbd: '← / → browse · 1–8 jump · Enter launch · ⌘K search · M audio',
+    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 8 experiences.',
     mechTitle: 'Mechanics & tools',
     ctrlTitle: 'Key controls',
     cmdPlaceholder: 'Search room, theme, or action...',
     resetKicker: 'Confirm action',
-    resetTitle: 'Reset all 4 rooms?',
-    resetDesc: 'Saved games, timers, and unlocked hints for Anubis, Sanatorium, Dead Orbit, and Last Refuge will be cleared.',
+    resetTitle: 'Reset all 8 rooms?',
+    resetDesc: 'Saved games, timers, and unlocked hints for all 8 Room Zero 3D rooms will be cleared.',
     resetCancel: 'Cancel',
     resetConfirm: 'Erase progress',
     openingRoom: (n) => `Opening Room ${n}`,
@@ -319,7 +535,7 @@ const COPY = {
     cmdAudioSub: 'Shortcut: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reset saved progress',
-    cmdResetSub: 'Clears saves for all 4 rooms',
+    cmdResetSub: 'Clears saves for all 8 rooms',
     cmdResetTag: 'System',
   },
 };
@@ -612,7 +828,7 @@ function selectRoom(idx, animate = true) {
   heroTitle.textContent = t.title;
   heroTagline.textContent = t.tagline;
   heroSynopsis.textContent = t.synopsis;
-  stepReadout.textContent = `${room.num} / 04`;
+  stepReadout.textContent = `${room.num} / ${String(ROOMS.length).padStart(2, '0')}`;
 
   heroStatus.textContent = st.label;
   heroStatus.className = `status-pill${st.kind === 'done' ? ' is-done' : st.kind === 'progress' ? ' is-progress' : ''}`;
@@ -833,7 +1049,7 @@ window.addEventListener('keydown', (e) => {
     selectRoom(activeIdx + 1);
   } else if (e.key === 'ArrowLeft') {
     selectRoom(activeIdx - 1);
-  } else if (['1', '2', '3', '4'].includes(e.key)) {
+  } else if (['1', '2', '3', '4', '5', '6', '7', '8'].includes(e.key)) {
     selectRoom(Number(e.key) - 1);
   } else if (e.key.toLowerCase() === 'm') {
     toggleAudio();

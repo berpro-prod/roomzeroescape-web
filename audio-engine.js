@@ -9,6 +9,10 @@ const ROOM_TONES = {
   sanatorio: 41.2,  // Low E1 ward drone
   orbita: 51.91,    // Cold G#1 orbital hum
   refugio: 38.89,   // Heavy D#1 shelter rumble
+  nitrato: 43.65,   // Warm F1 Berlin vault hum
+  presion: 36.71,   // Abyssal D1 trench sub-drone
+  kintsugi: 55.0,   // Resonant A1 temple hum
+  requiem: 49.0,    // Monumental G1 cathedral organ bed
 };
 
 class CameraOcultaAudio {
@@ -412,6 +416,22 @@ class CameraOcultaAudio {
       // Damp wooden plank creak + heavy dull latch thud
       this.noiseBurst({ buffer: 'pink', freq: 440, endFreq: 190, q: 2.6, duration: 0.18, attack: 0.018, volume: 0.12 });
       this.thump(112, 48, 0.16, 0.1, 0.03);
+    } else if (roomId === 'nitrato') {
+      // Crisp 35mm camera shutter + warm film filter slide
+      this.noiseBurst({ buffer: 'white', freq: 2400, endFreq: 950, q: 3.0, duration: 0.025, attack: 0.002, volume: 0.1 });
+      this.noiseBurst({ buffer: 'pink', freq: 1150, endFreq: 640, q: 1.8, duration: 0.12, attack: 0.01, volume: 0.055, delay: 0.035 });
+    } else if (roomId === 'presion') {
+      // Deep abyssal hull groan + subtle distant sonar breath
+      this.thump(78, 34, 0.34, 0.12, 0.01);
+      this.noiseBurst({ buffer: 'brown', freq: 340, endFreq: 120, q: 2.4, duration: 0.28, attack: 0.03, volume: 0.09, delay: 0.04 });
+    } else if (roomId === 'kintsugi') {
+      // Soft ceramic tap + wooden shoji slide whisper
+      this.noiseBurst({ buffer: 'white', freq: 3100, endFreq: 1800, q: 4.0, duration: 0.018, attack: 0.002, volume: 0.07 });
+      this.noiseBurst({ buffer: 'pink', freq: 620, endFreq: 410, q: 1.6, duration: 0.18, attack: 0.02, volume: 0.055, delay: 0.025 });
+    } else if (roomId === 'requiem') {
+      // Heavy bronze sluice clunk + cathedral water wash
+      this.thump(98, 46, 0.26, 0.12, 0.01);
+      this.noiseBurst({ buffer: 'brown', freq: 520, endFreq: 210, q: 1.5, duration: 0.28, attack: 0.025, volume: 0.09, delay: 0.02 });
     }
   }
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Room Zero Escape — Colección premium de 4 escape rooms psicológicos en 3D. El Juicio de Anubis, El Sanatorio del Silencio, Órbita Muerta y Último Refugio."
+      content="Room Zero Escape — Colección premium de 8 escape rooms psicológicos en 3D. Anubis, Sanatorio, Órbita Muerta, Último Refugio, Nitrato de Plata 89, Presión Cero, Protocolo Kintsugi y Réquiem de Cristal."
     />
     <meta name="theme-color" content="#060709" />
     <link rel="canonical" href="https://roomzeroescape.com/salas/" />
@@ -16,12 +16,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Room Zero Escape" />
     <meta property="og:title" content="Cámaras 3D — Room Zero Escape" />
-    <meta property="og:description" content="Cuatro escape rooms psicológicos completos en 3D: Anubis, Sanatorio, Órbita Muerta y Último Refugio." />
+    <meta property="og:description" content="Ocho escape rooms psicológicos completos en 3D con mecánicas ópticas y finales morales." />
     <meta property="og:url" content="https://roomzeroescape.com/salas/" />
     <meta property="og:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cámaras 3D — Room Zero Escape" />
-    <meta name="twitter:description" content="Cuatro escape rooms psicológicos completos en 3D jugables en tu navegador (ES / EN)." />
+    <meta name="twitter:description" content="Ocho escape rooms psicológicos completos en 3D jugables en tu navegador (ES / EN)." />
     <meta name="twitter:image" content="https://roomzeroescape.com/brand/og-image.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
       rel="stylesheet"
     />
     <title>Cámaras 3D — Room Zero Escape</title>
-    <link rel="stylesheet" href="./styles.css?v=mobile1" />
+    <link rel="stylesheet" href="./styles.css?v=rooms8" />
   </head>
   <body>
     <!-- Dual-layer optical crossfade backdrops -->
@@ -60,7 +60,7 @@
             </div>
             <div class="brand-copy">
               <span class="brand-title">Room Zero</span>
-              <span class="brand-sub"><span class="live-dot"></span> 4 salas 3D online · ES / EN</span>
+              <span class="brand-sub"><span class="live-dot"></span> 8 salas 3D online · ES / EN</span>
             </div>
           </a>
           <div class="topbar-links">
@@ -74,7 +74,7 @@
         </div>
 
         <div class="topbar-center" role="tablist" aria-label="Filtrar salas">
-          <button type="button" class="nav-pill is-active" data-filter="all" role="tab" aria-selected="true">Todas <span class="pill-count" id="cntAll">4</span></button>
+          <button type="button" class="nav-pill is-active" data-filter="all" role="tab" aria-selected="true">Todas <span class="pill-count" id="cntAll">8</span></button>
           <button type="button" class="nav-pill" data-filter="progress" role="tab" aria-selected="false">En curso <span class="pill-count" id="cntProg">0</span></button>
           <button type="button" class="nav-pill" data-filter="done" role="tab" aria-selected="false">Completadas <span class="pill-count" id="cntDone">0</span></button>
         </div>
@@ -109,11 +109,11 @@
                 <circle cx="14" cy="14" r="11" class="ring-bg" />
                 <circle cx="14" cy="14" r="11" class="ring-fg" id="progressRingFg" />
               </svg>
-              <span class="progress-count" id="progressCount">0/4</span>
+              <span class="progress-count" id="progressCount">0/8</span>
             </div>
           </div>
 
-          <button type="button" class="ghost-btn" id="resetAllBtn" title="Reiniciar el progreso guardado de las 4 salas">
+          <button type="button" class="ghost-btn" id="resetAllBtn" title="Reiniciar el progreso guardado de las 8 salas">
             Reiniciar
           </button>
         </div>
@@ -160,7 +160,7 @@
               <button type="button" class="step-btn" id="prevRoomBtn" aria-label="Sala anterior">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6" /></svg>
               </button>
-              <span class="step-readout" id="stepReadout">01 / 04</span>
+              <span class="step-readout" id="stepReadout">01 / 08</span>
               <button type="button" class="step-btn" id="nextRoomBtn" aria-label="Siguiente sala">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6" /></svg>
               </button>
@@ -169,14 +169,14 @@
         </div>
       </main>
 
-      <!-- Cinematic 4-Room Selector Dock -->
+      <!-- Cinematic 8-Room Selector Dock -->
       <section class="selector-dock" aria-label="Seleccionar escape room">
         <div class="dock-head">
           <span class="dock-label" id="dockLabel">Selecciona tu experiencia</span>
-          <span class="dock-kbd">← / → explorar · 1–4 saltar · Enter entrar · ⌘K buscar · M audio</span>
+          <span class="dock-kbd">← / → explorar · 1–8 saltar · Enter entrar · ⌘K buscar · M audio</span>
         </div>
         <div class="cards-grid" id="cardsGrid"></div>
-        <p class="empty-filter-msg" id="emptyFilterMsg" hidden>No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 4 experiencias.</p>
+        <p class="empty-filter-msg" id="emptyFilterMsg" hidden>No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 8 experiencias.</p>
       </section>
     </div>
 
@@ -238,8 +238,8 @@
     <div class="modal-backdrop" id="resetModal" hidden>
       <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
         <div class="hero-kicker">Confirmar acción</div>
-        <h2 class="confirm-title" id="resetTitle">¿Reiniciar las 4 salas?</h2>
-        <p class="confirm-desc">Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de Anubis, Sanatorio, Órbita Muerta y Último Refugio.</p>
+        <h2 class="confirm-title" id="resetTitle">¿Reiniciar las 8 salas?</h2>
+        <p class="confirm-desc">Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 8 salas 3D de Room Zero.</p>
         <div class="confirm-actions">
           <button type="button" class="cta-secondary" id="resetCancelBtn">Cancelar</button>
           <button type="button" class="cta-danger" id="resetConfirmBtn">Borrar progreso</button>
@@ -256,6 +256,6 @@
       </div>
     </div>
 
-    <script type="module" src="./app.js?v=mobile1"></script>
+    <script type="module" src="./app.js?v=rooms8"></script>
   </body>
 </html>
