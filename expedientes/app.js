@@ -37,14 +37,14 @@ const CASES = [
       es: {
         title: 'La Casa del Farero Ciego',
         kicker: 'Islote tormentoso · 1934 · 5 salas y 6 mesas',
-        desc: 'Tinta simpática térmica, filtros anaglifo rojo/cian, 3 modos de Morse real, Braille táctil, Polibio, reja de Cardano 6×6 y lente Fresnel con 3 finales.',
-        mech: '26 puzles no lineales · Óptica, tinta y Morse',
+        desc: 'Un faro apagado en mitad del temporal, café caliente y tinta fresca en el cuaderno de un farero ciego. Cartas ocultas, señales en la niebla y 3 finales.',
+        mech: '26 puzles no lineales · Dificultad alta',
       },
       en: {
         title: "The Blind Keeper's House",
         kicker: 'Storm-lashed islet · 1934 · 5 rooms & 6 workbenches',
-        desc: 'Heat-revealed invisible ink, red/cyan anaglyph filters, 3 real Morse modes, tactile Braille, Polybius, 6×6 Cardano grille, and Fresnel optics with 3 endings.',
-        mech: '26 non-linear puzzles · Optics, ink & Morse',
+        desc: 'A darkened lighthouse in a raging storm, warm coffee, and fresh ink in a blind keeper’s log. Hidden charts, signals in the fog, and 3 endings.',
+        mech: '26 non-linear puzzles · High difficulty',
       },
     },
   },
