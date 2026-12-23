@@ -944,10 +944,23 @@ function renderCards() {
   }
 }
 
+const prefetchedHrefs = new Set();
+
+function prefetchRoom(href) {
+  if (!href || prefetchedHrefs.has(href)) return;
+  prefetchedHrefs.add(href);
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.href = href;
+  document.head.appendChild(link);
+}
+
 function selectRoom(idx, animate = true) {
   const prev = activeIdx;
   activeIdx = (idx + ROOMS.length) % ROOMS.length;
   const room = ROOMS[activeIdx];
+  if (!room) return;
+  prefetchRoom(room.href);
   const t = room.i18n[currentLang];
   const c = COPY[currentLang];
   const st = readRoomStatus(room);
@@ -1156,9 +1169,10 @@ function launchRoom(room) {
   curtainKicker.textContent = COPY[currentLang].openingRoom(room.num);
   curtainTitle.textContent = room.i18n[currentLang].title;
   launchCurtain.classList.add('is-visible');
+  prefetchRoom(room.href);
   window.setTimeout(() => {
     window.location.href = room.href;
-  }, 280);
+  }, 80);
 }
 
 heroPlayBtn.addEventListener('click', (e) => {
