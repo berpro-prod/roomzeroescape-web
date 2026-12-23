@@ -443,7 +443,6 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: '8 salas 3D online · ES / EN',
     backHome: '‹ Inicio',
-    to2d: 'Expedientes 2D →',
     filters: ['Todas', 'En curso', 'Completadas'],
     cmdBtn: 'Salas',
     resetBtn: 'Reiniciar',
@@ -487,7 +486,6 @@ const COPY = {
     ariaSideRail: 'Salto rápido a salas',
     titleBrand: 'Volver a la página de inicio',
     titleBackHome: 'Volver a la página de presentación',
-    titleTo2d: 'Explorar la colección de Expedientes 2D',
     ariaFilters: 'Filtrar salas',
     titleCmdBtn: 'Buscador rápido (Ctrl+K o /)',
     ariaCmdBtn: 'Buscador rápido de salas',
@@ -509,7 +507,6 @@ const COPY = {
     brandTitle: 'Room Zero',
     brandSub: '8 3D rooms online · ES / EN',
     backHome: '‹ Home',
-    to2d: '2D Cases →',
     filters: ['All', 'In progress', 'Completed'],
     cmdBtn: 'Rooms',
     resetBtn: 'Reset',
@@ -553,7 +550,6 @@ const COPY = {
     ariaSideRail: 'Quick jump to rooms',
     titleBrand: 'Return to landing page',
     titleBackHome: 'Return to overview page',
-    titleTo2d: 'Explore the 2D Cases collection',
     ariaFilters: 'Filter rooms',
     titleCmdBtn: 'Quick search (Ctrl+K or /)',
     ariaCmdBtn: 'Quick room search',
@@ -746,10 +742,6 @@ function applyStaticCopy(lang) {
   if (topLinks[0]) {
     topLinks[0].textContent = c.backHome;
     topLinks[0].setAttribute('title', c.titleBackHome);
-  }
-  if (topLinks[1]) {
-    topLinks[1].textContent = c.to2d;
-    topLinks[1].setAttribute('title', c.titleTo2d);
   }
 
   const topCenter = document.querySelector('.topbar-center');

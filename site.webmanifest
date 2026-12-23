@@ -1,7 +1,7 @@
 {
   "name": "Room Zero Escape",
   "short_name": "Room Zero",
-  "description": "Colección bilingüe (ES / EN) de escape rooms psicológicos en 3D y expedientes ilustrados 2D.",
+  "description": "Colección bilingüe (ES / EN) de escape rooms psicológicos en 3D.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#050608",
