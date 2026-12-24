@@ -228,6 +228,31 @@ const ROOMS = [
       },
     },
   },
+  {
+    id: 'fiordo',
+    num: '10',
+    accent: '#59e0b8',
+    accentRgb: '89, 224, 184',
+    cover: '/covers/fiordo.jpg',
+    href: '/games/fiordo/',
+    storageKey: 'saga-fiordo:save:v1',
+    i18n: {
+      es: {
+        title: 'La Saga del Fiordo Helado',
+        kicker: 'Noruega 987 · 3 salas · 16 puzles',
+        caption: '10 · La Saga del Fiordo Helado — Noruega, 987',
+        desc: 'Salón de hidromiel, forja rúnica y muelle del drakkar bajo la aurora boreal. Brasero vivo, escudos y portón marítimo.',
+        mech: 'Aurora boreal · Runas & Forja',
+      },
+      en: {
+        title: 'The Saga of the Frozen Fjord',
+        kicker: 'Norway 987 · 3 rooms · 16 puzzles',
+        caption: '10 · The Saga of the Frozen Fjord — Norway, 987',
+        desc: 'Mead hall, runic forge, and drakkar pier beneath the northern lights. Roaring hearth, shields, and sea gate.',
+        mech: 'Aurora · Runes & Forge',
+      },
+    },
+  },
 ];
 
 const COPY = {
@@ -250,7 +275,7 @@ const COPY = {
     progress: (d, t) => `${d} / ${t} resueltas`,
     headerCta: 'Entrar al catálogo',
     eyebrow: 'Colección Interactiva · 3D en Navegador · ES / EN',
-    heroTitle: 'Nueve habitaciones.<br /><em>Nueve mentiras.</em>',
+    heroTitle: 'Diez habitaciones.<br /><em>Diez mentiras.</em>',
     heroLead:
       '<strong>Room Zero Escape</strong> es una colección independiente de escape rooms psicológicos en 3D. Sin descargas, sin registros ni distracciones: solo tu ingenio, la luz adecuada y la verdad esperando tras cada puerta sellada.',
     heroCta1: 'Explorar Cámaras 3D',
@@ -283,7 +308,7 @@ const COPY = {
       },
     ],
     sec2Kicker: 'Cámaras 3D · Archivo Completo',
-    sec2Title: 'Nueve mundos totalmente distintos',
+    sec2Title: 'Diez mundos totalmente distintos',
     sec2Cta: 'Abrir selector interactivo',
     sec3Kicker: 'Guía rápida',
     sec3Title: 'Así se juega en tres pasos',
@@ -301,7 +326,7 @@ const COPY = {
       {
         idx: 'Paso 03',
         h3: 'Desbloquea la revelación',
-        p: 'Cada sala culmina en una puerta sellada que abre un giro narrativo distinto. Completa las nueve para alcanzar el <strong>9 / 9</strong> en tu registro personal del catálogo.',
+        p: 'Cada sala culmina en una puerta sellada que abre un giro narrativo distinto. Completa las diez para alcanzar el <strong>10 / 10</strong> en tu registro personal del catálogo.',
       },
     ],
     controlsTitle: 'Controles universales',
@@ -355,7 +380,7 @@ const COPY = {
     progress: (d, t) => `${d} / ${t} solved`,
     headerCta: 'Enter catalog',
     eyebrow: 'Interactive Collection · Browser 3D · ES / EN',
-    heroTitle: 'Nine rooms.<br /><em>Nine lies.</em>',
+    heroTitle: 'Ten rooms.<br /><em>Ten lies.</em>',
     heroLead:
       '<strong>Room Zero Escape</strong> is an independent collection of psychological 3D escape rooms. No downloads, no sign-ups, no clutter: just your wits, the right light, and the truth behind every sealed door.',
     heroCta1: 'Explore 3D Chambers',
@@ -388,7 +413,7 @@ const COPY = {
       },
     ],
     sec2Kicker: '3D Chambers · Full Archive',
-    sec2Title: 'Nine completely different worlds',
+    sec2Title: 'Ten completely different worlds',
     sec2Cta: 'Open interactive selector',
     sec3Kicker: 'Quick guide',
     sec3Title: 'Three steps to play',
@@ -406,7 +431,7 @@ const COPY = {
       {
         idx: 'Step 03',
         h3: 'Unlock the revelation',
-        p: 'Every room culminates at a sealed door that flips the story on its head. Finish all nine to reach <strong>9 / 9</strong> on your personal catalog log.',
+        p: 'Every room culminates at a sealed door that flips the story on its head. Finish all ten to reach <strong>10 / 10</strong> on your personal catalog log.',
       },
     ],
     controlsTitle: 'Universal controls',

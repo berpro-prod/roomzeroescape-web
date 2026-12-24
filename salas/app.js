@@ -489,13 +489,67 @@ const ROOMS = [
       },
     },
   },
+  {
+    id: 'fiordo',
+    num: '10',
+    accent: '#59e0b8',
+    accentRgb: '89, 224, 184',
+    cover: '/covers/fiordo.jpg',
+    href: '/games/fiordo/',
+    storageKey: 'saga-fiordo:save:v1',
+    difficulty: 3,
+    droneHz: 41.2,
+    keywords: 'vikingo viking noruega norway fiordo fjord aurora boreal drakkar runas futhark hidromiel halvdan hielo ice forja forge',
+    i18n: {
+      es: {
+        title: 'La Saga del Fiordo Helado',
+        subtitle: 'Noruega, 987 d. C. · 3 salas',
+        kicker: 'SALA 10 · SAGA NÓRDICA · 3 CÁMARAS',
+        tagline: 'Cuando la aurora tiñe el fiordo, ni siquiera el fuego logra callar una saga.',
+        synopsis:
+          'Despierta en el salón de hidromiel del Jarl Halvdan en pleno invierno de 987. Recorre la sala de escudos, la forja helada y el muelle del drakkar bajo la aurora boreal antes de que suba la marea.',
+        specs: ['60 min+', '3 salas · 16 puzles', 'Aurora & Lente rúnica', 'Audio realista 3D'],
+        mechanics: [
+          'Salón del Hidromiel: hogar central, escudos pintados y piedras rúnicas.',
+          'Forja de las Runas: yunque negro, monolito Futhark y suelo helado reflectante.',
+          'Muelle del Drakkar: aurora boreal viva, marea ártica y portón marítimo.',
+          'Lente rúnica para revelar trazos tallados en la piedra y el hielo.',
+        ],
+        controls: [
+          'Ratón: orbitar la cámara, acercar zoom e interactuar en 3D.',
+          'Antorcha (F), candil (B) y lente rúnica (U) en la barra inferior.',
+          'ES / EN: cambiar idioma y narración en vivo.',
+        ],
+      },
+      en: {
+        title: 'The Saga of the Frozen Fjord',
+        subtitle: 'Norway, 987 AD · 3 rooms',
+        kicker: 'ROOM 10 · NORSE SAGA · 3 CHAMBERS',
+        tagline: 'When the aurora stains the fjord, not even fire can silence a saga.',
+        synopsis:
+          'Wake inside Jarl Halvdan’s mead hall during the deep winter of 987. Cross the shield wall, the frozen forge, and the drakkar pier beneath the northern lights before the tide rises.',
+        specs: ['60 min+', '3 rooms · 16 puzzles', 'Aurora & Rune Lens', 'Realistic 3D Audio'],
+        mechanics: [
+          'Mead Hall: roaring central hearth, painted shields, and hearth runestones.',
+          'Forge of Runes: black anvil, Futhark monolith, and reflective frost floor.',
+          'Drakkar Pier: living aurora borealis, rising Arctic tide, and sea gate.',
+          'Rune lens to reveal faint carvings etched into stone and frost.',
+        ],
+        controls: [
+          'Mouse: orbit camera, zoom close, and interact in 3D.',
+          'Torch (F), lantern (B), and rune lens (U) in the bottom dock.',
+          'ES / EN: toggle language and narration live.',
+        ],
+      },
+    },
+  },
 ];
 
 const COPY = {
   es: {
     title: 'Cámaras 3D — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '9 salas 3D online · ES / EN',
+    brandSub: '10 salas 3D online · ES / EN',
     backHome: '‹ Inicio',
     filters: ['Todas', 'En curso', 'Completadas'],
     cmdBtn: 'Salas',
@@ -506,15 +560,15 @@ const COPY = {
     playDone: 'Volver a jugar',
     dossierBtn: 'Expediente',
     dockLabel: 'Selecciona tu experiencia',
-    dockKbd: '← / → explorar · 1–9 saltar · Enter entrar · ⌘K buscar · M audio',
-    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 9 experiencias.',
+    dockKbd: '← / → explorar · 1–0 saltar · Enter entrar · ⌘K buscar · M audio',
+    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 10 experiencias.',
     mechTitle: 'Mecánicas y herramientas',
     ctrlTitle: 'Controles clave',
     cmdPlaceholder: 'Buscar sala, temática o acción...',
     cmdEmpty: 'Sin resultados. Prueba con otra sala o palabra clave.',
     resetKicker: 'Confirmar acción',
-    resetTitle: '¿Reiniciar las 9 salas?',
-    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 9 salas 3D de Room Zero.',
+    resetTitle: '¿Reiniciar las 10 salas?',
+    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 10 salas 3D de Room Zero.',
     resetCancel: 'Cancelar',
     resetConfirm: 'Borrar progreso',
     openingRoom: (n) => `Abriendo Sala ${n}`,
@@ -535,7 +589,7 @@ const COPY = {
     cmdAudioSub: 'Atajo: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reiniciar progreso guardado',
-    cmdResetSub: 'Borra partidas de las 9 salas',
+    cmdResetSub: 'Borra partidas de las 10 salas',
     cmdResetTag: 'Sistema',
     ariaSideRail: 'Salto rápido a salas',
     titleBrand: 'Volver a la página de inicio',
@@ -547,7 +601,7 @@ const COPY = {
     ariaAudioOn: 'Silenciar atmósfera sonora',
     ariaAudioOff: 'Activar atmósfera sonora',
     titleGlobalProgress: 'Progreso total del catálogo',
-    titleResetBtn: 'Reiniciar el progreso guardado de las 9 salas',
+    titleResetBtn: 'Reiniciar el progreso guardado de las 10 salas',
     titleDiff: 'Nivel de dificultad',
     ariaStepNav: 'Cambiar sala',
     ariaPrevRoom: 'Sala anterior',
@@ -559,7 +613,7 @@ const COPY = {
   en: {
     title: '3D Chambers — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '9 3D rooms online · ES / EN',
+    brandSub: '10 3D rooms online · ES / EN',
     backHome: '‹ Home',
     filters: ['All', 'In progress', 'Completed'],
     cmdBtn: 'Rooms',
@@ -570,15 +624,15 @@ const COPY = {
     playDone: 'Play again',
     dossierBtn: 'Dossier',
     dockLabel: 'Choose your experience',
-    dockKbd: '← / → browse · 1–9 jump · Enter launch · ⌘K search · M audio',
-    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 9 experiences.',
+    dockKbd: '← / → browse · 1–0 jump · Enter launch · ⌘K search · M audio',
+    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 10 experiences.',
     mechTitle: 'Mechanics & tools',
     ctrlTitle: 'Key controls',
     cmdPlaceholder: 'Search room, theme, or action...',
     cmdEmpty: 'No matching rooms or actions. Try another keyword.',
     resetKicker: 'Confirm action',
-    resetTitle: 'Reset all 9 rooms?',
-    resetDesc: 'Saved games, timers, and unlocked hints for all 9 Room Zero 3D rooms will be cleared.',
+    resetTitle: 'Reset all 10 rooms?',
+    resetDesc: 'Saved games, timers, and unlocked hints for all 10 Room Zero 3D rooms will be cleared.',
     resetCancel: 'Cancel',
     resetConfirm: 'Erase progress',
     openingRoom: (n) => `Opening Room ${n}`,
@@ -599,7 +653,7 @@ const COPY = {
     cmdAudioSub: 'Shortcut: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reset saved progress',
-    cmdResetSub: 'Clears saves for all 9 rooms',
+    cmdResetSub: 'Clears saves for all 10 rooms',
     cmdResetTag: 'System',
     ariaSideRail: 'Quick jump to rooms',
     titleBrand: 'Return to landing page',
@@ -611,7 +665,7 @@ const COPY = {
     ariaAudioOn: 'Mute ambient audio',
     ariaAudioOff: 'Enable ambient audio',
     titleGlobalProgress: 'Overall catalog progress',
-    titleResetBtn: 'Reset saved progress for all 9 rooms',
+    titleResetBtn: 'Reset saved progress for all 10 rooms',
     titleDiff: 'Difficulty level',
     ariaStepNav: 'Switch room',
     ariaPrevRoom: 'Previous room',
@@ -1328,8 +1382,8 @@ window.addEventListener('keydown', (e) => {
     selectRoom(activeIdx + 1);
   } else if (e.key === 'ArrowLeft') {
     selectRoom(activeIdx - 1);
-  } else if (['1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key)) {
-    selectRoom(Number(e.key) - 1);
+  } else if (['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].includes(e.key)) {
+    selectRoom(e.key === '0' ? 9 : Number(e.key) - 1);
   } else if (e.key.toLowerCase() === 'm') {
     toggleAudio();
   } else if (e.key === 'Enter' && document.activeElement === document.body) {
