@@ -454,7 +454,7 @@ const ROOMS = [
         tagline: 'Cuando la marea del Guadalquivir sube, el silencio de la Corona pesa más que la plata.',
         synopsis:
           'Adéntrate en los aposentos cerrados de la Casa de Contratación durante la medianoche de 1604. Inspecciona cartas de marear, cofres vacíos y una galería abierta al río antes de la pleamar.',
-        specs: ['60 min+', '3 salas · 3 mecanismos', 'Lente ámbar', 'Audio realista 3D'],
+        specs: ['60 min+', '3 salas · 16 puzles', 'Lente ámbar', 'Audio realista 3D'],
         mechanics: [
           'Despacho de la Casa de Contratación: astrolabio náutico y carta de marear.',
           'Bóveda de los Quintos: balanza de ensaye real y arcas de la flota.',
@@ -474,7 +474,7 @@ const ROOMS = [
         tagline: 'When the Guadalquivir tide rises, the Crown’s silence weighs heavier than silver.',
         synopsis:
           'Enter the locked chambers of the House of Trade at midnight in 1604. Inspect waxed sea charts, empty coffers, and a gallery opening onto the river before high tide.',
-        specs: ['60 min+', '3 rooms · 3 mechanisms', 'Amber Lens', 'Realistic 3D Audio'],
+        specs: ['60 min+', '3 rooms · 16 puzzles', 'Amber Lens', 'Realistic 3D Audio'],
         mechanics: [
           'Office of the House of Trade: mariner’s astrolabe and waxed sea chart.',
           'Vault of the Royal Fifth: assay balance and empty fleet coffers.',

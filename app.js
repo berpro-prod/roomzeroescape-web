@@ -214,14 +214,14 @@ const ROOMS = [
     i18n: {
       es: {
         title: 'La Bóveda de Indias',
-        kicker: 'Sevilla 1604 · 3 salas · 3 mecanismos',
+        kicker: 'Sevilla 1604 · 3 salas · 16 puzles',
         caption: '09 · La Bóveda de Indias — Sevilla, 1604',
         desc: 'Casa de Contratación, Bóveda de los Quintos y Mirador del Guadalquivir. Astrolabio, balanza real y lente ámbar antes de la pleamar.',
         mech: 'Lente ámbar · Astrolabio & Balanza',
       },
       en: {
         title: 'The Vault of the Indies',
-        kicker: 'Seville 1604 · 3 rooms · 3 mechanisms',
+        kicker: 'Seville 1604 · 3 rooms · 16 puzzles',
         caption: '09 · The Vault of the Indies — Seville, 1604',
         desc: 'House of Trade, Vault of the Royal Fifth, and Guadalquivir Gallery. Astrolabe, assay scales, and amber lens before high tide.',
         mech: 'Amber Lens · Astrolabe & Scales',
