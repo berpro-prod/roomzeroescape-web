@@ -435,13 +435,67 @@ const ROOMS = [
       },
     },
   },
+  {
+    id: 'indias',
+    num: '09',
+    accent: '#d8a84a',
+    accentRgb: '216, 168, 74',
+    cover: '/covers/indias.jpg',
+    href: '/games/indias/',
+    storageKey: 'boveda-indias:save:v1',
+    difficulty: 3,
+    droneHz: 46.25,
+    keywords: 'sevilla seville 1604 oro gold indias torre del oro guadalquivir casa de contratacion astrolabio balanza lacre mudejar galeon plata silver',
+    i18n: {
+      es: {
+        title: 'La Bóveda de Indias',
+        subtitle: 'Sevilla, 1604 · 3 salas',
+        kicker: 'SALA 09 · SIGLO DE ORO · 3 CÁMARAS',
+        tagline: 'Cuando la marea del Guadalquivir sube, el silencio de la Corona pesa más que la plata.',
+        synopsis:
+          'Adéntrate en los aposentos cerrados de la Casa de Contratación durante la medianoche de 1604. Inspecciona cartas de marear, cofres vacíos y una galería abierta al río antes de la pleamar.',
+        specs: ['60 min+', '3 salas · 3 mecanismos', 'Lente ámbar', 'Audio realista 3D'],
+        mechanics: [
+          'Despacho de la Casa de Contratación: astrolabio náutico y carta de marear.',
+          'Bóveda de los Quintos: balanza de ensaye real y arcas de la flota.',
+          'Mirador del Guadalquivir: sellos de lacre y poterna de la marea.',
+          'Lente ámbar para revelar detalles ocultos en cera, yeso y piedra.',
+        ],
+        controls: [
+          'Ratón: orbitar la cámara e interactuar con los objetos 3D.',
+          'Candil (F), linterna (B) y lente ámbar (U) en la barra inferior.',
+          'ES / EN: cambiar idioma y narración en vivo.',
+        ],
+      },
+      en: {
+        title: 'The Vault of the Indies',
+        subtitle: 'Seville, 1604 · 3 rooms',
+        kicker: 'ROOM 09 · GOLDEN AGE · 3 CHAMBERS',
+        tagline: 'When the Guadalquivir tide rises, the Crown’s silence weighs heavier than silver.',
+        synopsis:
+          'Enter the locked chambers of the House of Trade at midnight in 1604. Inspect waxed sea charts, empty coffers, and a gallery opening onto the river before high tide.',
+        specs: ['60 min+', '3 rooms · 3 mechanisms', 'Amber Lens', 'Realistic 3D Audio'],
+        mechanics: [
+          'Office of the House of Trade: mariner’s astrolabe and waxed sea chart.',
+          'Vault of the Royal Fifth: assay balance and empty fleet coffers.',
+          'Guadalquivir River Gallery: crimson wax seals and tidal postern.',
+          'Amber lens to reveal faint details beneath resin, plaster, and stone.',
+        ],
+        controls: [
+          'Mouse: orbit the camera and interact with 3D objects.',
+          'Candlelight (F), lantern (B), and amber lens (U) in the bottom dock.',
+          'ES / EN: toggle language and narration live.',
+        ],
+      },
+    },
+  },
 ];
 
 const COPY = {
   es: {
     title: 'Cámaras 3D — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '8 salas 3D online · ES / EN',
+    brandSub: '9 salas 3D online · ES / EN',
     backHome: '‹ Inicio',
     filters: ['Todas', 'En curso', 'Completadas'],
     cmdBtn: 'Salas',
@@ -452,15 +506,15 @@ const COPY = {
     playDone: 'Volver a jugar',
     dossierBtn: 'Expediente',
     dockLabel: 'Selecciona tu experiencia',
-    dockKbd: '← / → explorar · 1–8 saltar · Enter entrar · ⌘K buscar · M audio',
-    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 8 experiencias.',
+    dockKbd: '← / → explorar · 1–9 saltar · Enter entrar · ⌘K buscar · M audio',
+    emptyFilter: 'No hay salas en esta categoría todavía. Cambia a «Todas» para explorar las 9 experiencias.',
     mechTitle: 'Mecánicas y herramientas',
     ctrlTitle: 'Controles clave',
     cmdPlaceholder: 'Buscar sala, temática o acción...',
     cmdEmpty: 'Sin resultados. Prueba con otra sala o palabra clave.',
     resetKicker: 'Confirmar acción',
-    resetTitle: '¿Reiniciar las 8 salas?',
-    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 8 salas 3D de Room Zero.',
+    resetTitle: '¿Reiniciar las 9 salas?',
+    resetDesc: 'Se borrarán las partidas guardadas, tiempos y pistas desbloqueadas de las 9 salas 3D de Room Zero.',
     resetCancel: 'Cancelar',
     resetConfirm: 'Borrar progreso',
     openingRoom: (n) => `Abriendo Sala ${n}`,
@@ -481,7 +535,7 @@ const COPY = {
     cmdAudioSub: 'Atajo: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reiniciar progreso guardado',
-    cmdResetSub: 'Borra partidas de las 8 salas',
+    cmdResetSub: 'Borra partidas de las 9 salas',
     cmdResetTag: 'Sistema',
     ariaSideRail: 'Salto rápido a salas',
     titleBrand: 'Volver a la página de inicio',
@@ -493,7 +547,7 @@ const COPY = {
     ariaAudioOn: 'Silenciar atmósfera sonora',
     ariaAudioOff: 'Activar atmósfera sonora',
     titleGlobalProgress: 'Progreso total del catálogo',
-    titleResetBtn: 'Reiniciar el progreso guardado de las 8 salas',
+    titleResetBtn: 'Reiniciar el progreso guardado de las 9 salas',
     titleDiff: 'Nivel de dificultad',
     ariaStepNav: 'Cambiar sala',
     ariaPrevRoom: 'Sala anterior',
@@ -505,7 +559,7 @@ const COPY = {
   en: {
     title: '3D Chambers — Room Zero Escape',
     brandTitle: 'Room Zero',
-    brandSub: '8 3D rooms online · ES / EN',
+    brandSub: '9 3D rooms online · ES / EN',
     backHome: '‹ Home',
     filters: ['All', 'In progress', 'Completed'],
     cmdBtn: 'Rooms',
@@ -516,15 +570,15 @@ const COPY = {
     playDone: 'Play again',
     dossierBtn: 'Dossier',
     dockLabel: 'Choose your experience',
-    dockKbd: '← / → browse · 1–8 jump · Enter launch · ⌘K search · M audio',
-    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 8 experiences.',
+    dockKbd: '← / → browse · 1–9 jump · Enter launch · ⌘K search · M audio',
+    emptyFilter: 'No rooms match this filter yet. Switch to “All” to explore all 9 experiences.',
     mechTitle: 'Mechanics & tools',
     ctrlTitle: 'Key controls',
     cmdPlaceholder: 'Search room, theme, or action...',
     cmdEmpty: 'No matching rooms or actions. Try another keyword.',
     resetKicker: 'Confirm action',
-    resetTitle: 'Reset all 8 rooms?',
-    resetDesc: 'Saved games, timers, and unlocked hints for all 8 Room Zero 3D rooms will be cleared.',
+    resetTitle: 'Reset all 9 rooms?',
+    resetDesc: 'Saved games, timers, and unlocked hints for all 9 Room Zero 3D rooms will be cleared.',
     resetCancel: 'Cancel',
     resetConfirm: 'Erase progress',
     openingRoom: (n) => `Opening Room ${n}`,
@@ -545,7 +599,7 @@ const COPY = {
     cmdAudioSub: 'Shortcut: M',
     cmdAudioTag: 'Audio',
     cmdReset: 'Reset saved progress',
-    cmdResetSub: 'Clears saves for all 8 rooms',
+    cmdResetSub: 'Clears saves for all 9 rooms',
     cmdResetTag: 'System',
     ariaSideRail: 'Quick jump to rooms',
     titleBrand: 'Return to landing page',
@@ -557,7 +611,7 @@ const COPY = {
     ariaAudioOn: 'Mute ambient audio',
     ariaAudioOff: 'Enable ambient audio',
     titleGlobalProgress: 'Overall catalog progress',
-    titleResetBtn: 'Reset saved progress for all 8 rooms',
+    titleResetBtn: 'Reset saved progress for all 9 rooms',
     titleDiff: 'Difficulty level',
     ariaStepNav: 'Switch room',
     ariaPrevRoom: 'Previous room',
@@ -1274,7 +1328,7 @@ window.addEventListener('keydown', (e) => {
     selectRoom(activeIdx + 1);
   } else if (e.key === 'ArrowLeft') {
     selectRoom(activeIdx - 1);
-  } else if (['1', '2', '3', '4', '5', '6', '7', '8'].includes(e.key)) {
+  } else if (['1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key)) {
     selectRoom(Number(e.key) - 1);
   } else if (e.key.toLowerCase() === 'm') {
     toggleAudio();

@@ -203,6 +203,31 @@ const ROOMS = [
       },
     },
   },
+  {
+    id: 'indias',
+    num: '09',
+    accent: '#d8a84a',
+    accentRgb: '216, 168, 74',
+    cover: '/covers/indias.jpg',
+    href: '/games/indias/',
+    storageKey: 'boveda-indias:save:v1',
+    i18n: {
+      es: {
+        title: 'La Bóveda de Indias',
+        kicker: 'Sevilla 1604 · 3 salas · 3 mecanismos',
+        caption: '09 · La Bóveda de Indias — Sevilla, 1604',
+        desc: 'Casa de Contratación, Bóveda de los Quintos y Mirador del Guadalquivir. Astrolabio, balanza real y lente ámbar antes de la pleamar.',
+        mech: 'Lente ámbar · Astrolabio & Balanza',
+      },
+      en: {
+        title: 'The Vault of the Indies',
+        kicker: 'Seville 1604 · 3 rooms · 3 mechanisms',
+        caption: '09 · The Vault of the Indies — Seville, 1604',
+        desc: 'House of Trade, Vault of the Royal Fifth, and Guadalquivir Gallery. Astrolabe, assay scales, and amber lens before high tide.',
+        mech: 'Amber Lens · Astrolabe & Scales',
+      },
+    },
+  },
 ];
 
 const COPY = {
@@ -225,7 +250,7 @@ const COPY = {
     progress: (d, t) => `${d} / ${t} resueltas`,
     headerCta: 'Entrar al catálogo',
     eyebrow: 'Colección Interactiva · 3D en Navegador · ES / EN',
-    heroTitle: 'Ocho habitaciones.<br /><em>Ocho mentiras.</em>',
+    heroTitle: 'Nueve habitaciones.<br /><em>Nueve mentiras.</em>',
     heroLead:
       '<strong>Room Zero Escape</strong> es una colección independiente de escape rooms psicológicos en 3D. Sin descargas, sin registros ni distracciones: solo tu ingenio, la luz adecuada y la verdad esperando tras cada puerta sellada.',
     heroCta1: 'Explorar Cámaras 3D',
@@ -258,7 +283,7 @@ const COPY = {
       },
     ],
     sec2Kicker: 'Cámaras 3D · Archivo Completo',
-    sec2Title: 'Ocho mundos totalmente distintos',
+    sec2Title: 'Nueve mundos totalmente distintos',
     sec2Cta: 'Abrir selector interactivo',
     sec3Kicker: 'Guía rápida',
     sec3Title: 'Así se juega en tres pasos',
@@ -276,7 +301,7 @@ const COPY = {
       {
         idx: 'Paso 03',
         h3: 'Desbloquea la revelación',
-        p: 'Cada sala culmina en una puerta sellada que abre un giro narrativo distinto. Completa las ocho para alcanzar el <strong>8 / 8</strong> en tu registro personal del catálogo.',
+        p: 'Cada sala culmina en una puerta sellada que abre un giro narrativo distinto. Completa las nueve para alcanzar el <strong>9 / 9</strong> en tu registro personal del catálogo.',
       },
     ],
     controlsTitle: 'Controles universales',
@@ -330,7 +355,7 @@ const COPY = {
     progress: (d, t) => `${d} / ${t} solved`,
     headerCta: 'Enter catalog',
     eyebrow: 'Interactive Collection · Browser 3D · ES / EN',
-    heroTitle: 'Eight rooms.<br /><em>Eight lies.</em>',
+    heroTitle: 'Nine rooms.<br /><em>Nine lies.</em>',
     heroLead:
       '<strong>Room Zero Escape</strong> is an independent collection of psychological 3D escape rooms. No downloads, no sign-ups, no clutter: just your wits, the right light, and the truth behind every sealed door.',
     heroCta1: 'Explore 3D Chambers',
@@ -363,7 +388,7 @@ const COPY = {
       },
     ],
     sec2Kicker: '3D Chambers · Full Archive',
-    sec2Title: 'Eight completely different worlds',
+    sec2Title: 'Nine completely different worlds',
     sec2Cta: 'Open interactive selector',
     sec3Kicker: 'Quick guide',
     sec3Title: 'Three steps to play',
@@ -381,7 +406,7 @@ const COPY = {
       {
         idx: 'Step 03',
         h3: 'Unlock the revelation',
-        p: 'Every room culminates at a sealed door that flips the story on its head. Finish all eight to reach <strong>8 / 8</strong> on your personal catalog log.',
+        p: 'Every room culminates at a sealed door that flips the story on its head. Finish all nine to reach <strong>9 / 9</strong> on your personal catalog log.',
       },
     ],
     controlsTitle: 'Universal controls',
