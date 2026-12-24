@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/games/fiordo/assets/index-tevBZKcs.js"></script>
+    <script type="module" crossorigin src="/games/fiordo/assets/index-BhTbGPpE.js"></script>
     <link rel="stylesheet" crossorigin href="/games/fiordo/assets/index-DYzs1uu6.css">
   </head>
   <body>
@@ -19,19 +19,48 @@
   
 <style id="catalog-nav-style">
   #catalog-back-btn {
-    position: fixed; top: 60px; left: 14px; z-index: 45;
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
-    border-radius: 999px; background: rgba(9, 13, 18, 0.88);
-    border: 1px solid rgba(89, 224, 184, 0.34); backdrop-filter: blur(10px);
-    color: #e6eef2; font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; text-decoration: none;
+    position: fixed;
+    top: 60px;
+    left: 14px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(9, 11, 16, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(12px);
+    color: #f0ede4;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.85;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: opacity 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
   }
-  #catalog-back-btn:hover { border-color: #59e0b8; }
-  @media (max-width: 899px) { #catalog-back-btn { top: calc(54px + env(safe-area-inset-top)); left: 8px; height: 28px; font-size: 10px; padding: 0 10px; } }
+  #catalog-back-btn:hover {
+    opacity: 1;
+    background: rgba(16, 20, 28, 0.96);
+    border-color: rgba(230, 184, 92, 0.6);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    #catalog-back-btn {
+      top: calc(54px + env(safe-area-inset-top));
+      left: 10px;
+      height: 28px;
+      font-size: 10px;
+      padding: 0 10px;
+      touch-action: manipulation;
+    }
+  }
 </style>
 <a id="catalog-back-btn" href="/salas/" title="Volver al selector de salas" aria-label="Volver al selector de salas">&#8249; Salas</a>
-<script>(function(){try{if(localStorage.getItem("camara-oculta:lang")==="en"){var b=document.getElementById("catalog-back-btn");if(b){b.textContent="‹ Rooms";b.title="Back to room selector";b.setAttribute("aria-label",b.title);}}}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem('camara-oculta:lang')==='en'){var b=document.getElementById('catalog-back-btn');if(b){b.textContent='‹ Rooms';b.title='Back to room selector';b.setAttribute('aria-label',b.title);}}}catch(e){}})();</script>
 
 </body>
 </html>
